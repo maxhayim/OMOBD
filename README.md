@@ -9,6 +9,7 @@
   <img alt="Status: development" src="https://img.shields.io/badge/status-development-orange">
   <img alt="Platform: ESP32-S3" src="https://img.shields.io/badge/platform-ESP32--S3-informational">
   <a href="https://github.com/preobd/preOBD"><img alt="Fork of preOBD" src="https://img.shields.io/badge/fork%20of-preOBD-lightgrey"></a>
+  <a href="https://github.com/obdb"><img alt="We Support OBDb" src="https://img.shields.io/badge/We%20Support-OBDb-green"></a>
 </p>
 
 OMOBD watches an OM617 (and, later, its OM-family relatives) the way a
@@ -157,6 +158,16 @@ EDMS-II material (with Paul's permission).
 
 - [preOBD](https://github.com/preobd/preOBD) — the upstream project
 - [preOBD Web Bluetooth app](https://preobd.github.io/preOBD/) — works with OMOBD's BLE link too
+
+## Projects We Support
+
+OMOBD proudly supports independent projects and community-driven
+initiatives that advance automotive diagnostics, vehicle data
+accessibility, and innovation.
+
+- **[OBDb](https://github.com/obdb)** — A community-driven initiative
+  dedicated to making vehicle diagnostic data openly accessible to
+  developers, researchers, and automotive enthusiasts.
 
 ## Acknowledgments
 
