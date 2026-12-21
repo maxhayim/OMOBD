@@ -92,3 +92,10 @@ Sensor choices: [SENSOR_COMPATIBILITY.md](SENSOR_COMPATIBILITY.md).
 | — | Resistors (1 %, metal film), 3.3 V zener or TVS diodes, 100 nF capacitors | conditioning |
 | 1 | RPM conditioning parts per [preOBD W-phase guide](../guides/sensor-types/W_PHASE_RPM_GUIDE.md) | |
 | opt. | MicroSD module, CAN transceiver, BME280 | logging, CAN, barometric reference |
+
+## Smart gauges (optional displays)
+
+Round touchscreen gauges are separate boards with their own 5 V supply,
+never powered from the controller's regulator. See
+[Smart Gauges](SMART_GAUGES.md), [display matrix](ROUND_TOUCH_DISPLAYS.md),
+[power](GAUGE_POWER_REQUIREMENTS.md) and [mechanical design](GAUGE_MECHANICAL_DESIGN.md).

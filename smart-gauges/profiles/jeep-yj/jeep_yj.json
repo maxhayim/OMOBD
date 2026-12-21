@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "jeep_yj",
+  "extends": "universal",
+  "name": "Jeep Wrangler YJ (base)",
+  "status": "Proposed",
+  "description": "YJ base: Jeep YJ Classic theme, US units. Mounting sizes are aftermarket references, unverified (docs/installation/WRANGLER_YJ_GAUGES.md).",
+  "defaults": {
+    "theme": "jeep_yj_classic",
+    "units": {
+      "temperature": "F",
+      "pressure": "psi",
+      "speed": "mph"
+    }
+  }
+}

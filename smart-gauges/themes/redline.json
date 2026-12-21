@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "redline",
+  "name": "Redline",
+  "description": "Performance aftermarket look: black dial, white numerals, red accent markings and needle, optional digital value. Original artwork inspired by the black-and-red aftermarket gauges found in many YJ builds; no third-party logos.",
+  "font": {
+    "family": "'Helvetica Neue', Arial, sans-serif",
+    "weight": 600
+  },
+  "needle": {
+    "style": "taper"
+  },
+  "scale": {
+    "numerals": 1.0,
+    "label": 1.0,
+    "readout": 1.0,
+    "ticks": 1.0
+  },
+  "layers": {
+    "bezelOuter": true,
+    "bezelInner": true,
+    "ticksMinor": true,
+    "ticksIntermediate": true,
+    "numerals": true,
+    "label": true,
+    "units": true,
+    "secondary": true,
+    "readout": true,
+    "needle": true,
+    "needleShadow": true,
+    "needleCap": true,
+    "warning": true,
+    "connection": true
+  },
+  "colors": {
+    "background": "#000000",
+    "bezelOuter": "#b5b5b5",
+    "bezelInner": "#2a2a2a",
+    "face": "#050505",
+    "tickMajor": "#ffffff",
+    "tickIntermediate": "#ff2a2a",
+    "tickMinor": "#d0d0d0",
+    "numerals": "#ffffff",
+    "label": "#ff2a2a",
+    "units": "#d0d0d0",
+    "secondary": "#d0d0d0",
+    "readout": "#ffffff",
+    "needle": "#ff1e1e",
+    "needleShadow": "#000000",
+    "cap": "#111111",
+    "capRing": "#ff1e1e",
+    "severityWarning": "#ffb000",
+    "severityAlarm": "#ff3030",
+    "stale": "#7a7a7a",
+    "statusOk": "#2fbf71",
+    "statusLost": "#ff3030",
+    "simulated": "#7fb2ff"
+  },
+  "inspiration": "black/red aftermarket performance gauges"
+}

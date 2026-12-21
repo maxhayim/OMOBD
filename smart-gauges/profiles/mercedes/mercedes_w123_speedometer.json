@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "mercedes_w123_speedometer",
+  "extends": "mercedes_w123",
+  "name": "W123 centre speedometer",
+  "status": "Experimental concept",
+  "description": "Needs a verified speed source (none in OMOBD yet). The factory odometer remains the legal mileage record.",
+  "slots": [
+    {
+      "slot": "G02",
+      "role": "Centre speedometer",
+      "hardware": "esp32p4_touch_400",
+      "pages": [
+        "speed",
+        "engine_hours",
+        "clock"
+      ]
+    }
+  ]
+}

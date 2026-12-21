@@ -82,3 +82,10 @@ the reading is valid. `oilVsRpm.state`: `unconfigured`, `engine_stopped`,
 ```
 
 Add `apPass`/`staPass` inside `wifi` only when changing them.
+
+## Smart gauge clients
+
+Round touchscreen [smart gauges](../hardware/SMART_GAUGES.md) poll `GET /api/live`
+like the dashboard and need no controller changes. Each one is a Wi-Fi station
+on the unit's access point, which accepts **4 stations** with the current
+settings. Details: [Smart gauge protocol](SMART_GAUGE_PROTOCOL.md).

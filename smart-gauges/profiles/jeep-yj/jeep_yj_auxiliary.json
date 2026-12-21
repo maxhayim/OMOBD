@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "jeep_yj_auxiliary",
+  "extends": "jeep_yj",
+  "name": "YJ single auxiliary gauge",
+  "status": "Proposed",
+  "slots": [
+    {
+      "slot": "G01",
+      "role": "Single 52 mm auxiliary gauge",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "boost",
+        "egt",
+        "oil_pressure",
+        "coolant",
+        "voltage"
+      ]
+    }
+  ]
+}

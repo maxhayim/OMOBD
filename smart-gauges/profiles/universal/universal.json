@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "universal",
+  "name": "Universal OMOBD smart gauge",
+  "status": "Software prototype",
+  "description": "Base profile. Every vehicle profile extends this. Vehicle profiles choose measurements, theme and units only; display hardware is chosen per slot and can be swapped without editing the profile.",
+  "defaults": {
+    "theme": "omobd_signature",
+    "units": {
+      "temperature": "C",
+      "pressure": "bar",
+      "speed": "km/h"
+    },
+    "pollMs": 500,
+    "staleMs": 2000
+  },
+  "slots": [
+    {
+      "slot": "G01",
+      "role": "Standalone 52 mm gauge",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "boost",
+        "egt",
+        "oil_pressure",
+        "coolant",
+        "voltage",
+        "clock"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "jeep_yj_classic",
+  "name": "Jeep YJ Classic",
+  "description": "Period-inspired Jeep Wrangler YJ look: black face, bold white markings, white needle, traditional analog appearance. Original artwork; no manufacturer logos.",
+  "font": {
+    "family": "'Arial Black', 'Helvetica Neue', Arial, sans-serif",
+    "weight": 800
+  },
+  "needle": {
+    "style": "bar"
+  },
+  "scale": {
+    "numerals": 1.1,
+    "label": 1.0,
+    "readout": 1.0,
+    "ticks": 1.15
+  },
+  "layers": {
+    "bezelOuter": true,
+    "bezelInner": true,
+    "ticksMinor": true,
+    "ticksIntermediate": true,
+    "numerals": true,
+    "label": true,
+    "units": true,
+    "secondary": true,
+    "readout": true,
+    "needle": true,
+    "needleShadow": true,
+    "needleCap": true,
+    "warning": true,
+    "connection": true
+  },
+  "colors": {
+    "background": "#000000",
+    "bezelOuter": "#4a4a4a",
+    "bezelInner": "#1a1a1a",
+    "face": "#080808",
+    "tickMajor": "#ffffff",
+    "tickIntermediate": "#f0f0f0",
+    "tickMinor": "#c8c8c8",
+    "numerals": "#ffffff",
+    "label": "#ffffff",
+    "units": "#dcdcdc",
+    "secondary": "#dcdcdc",
+    "readout": "#ffffff",
+    "needle": "#ff5a1f",
+    "needleShadow": "#000000",
+    "cap": "#202020",
+    "capRing": "#5a5a5a",
+    "severityWarning": "#ffb000",
+    "severityAlarm": "#ff3030",
+    "stale": "#7a7a7a",
+    "statusOk": "#2fbf71",
+    "statusLost": "#ff3030",
+    "simulated": "#7fb2ff"
+  },
+  "inspiration": "1987-1995 Jeep Wrangler YJ instruments"
+}

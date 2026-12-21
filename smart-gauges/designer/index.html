@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMOBD Smart Gauge Designer</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0f13; --panel:#141b22; --line:#25313b; --ink:#e7eef2; --muted:#93a4ae; --accent:#36e1d4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header img { width:28px; height:28px; }
+  .tag { font-size:11px; padding:2px 6px; border-radius:4px; background:#2a2f55; color:#b9c2ff; }
+  main { display:grid; grid-template-columns: 330px 1fr; min-height: calc(100vh - 50px); }
+  aside { border-right:1px solid var(--line); padding:12px; overflow:auto; max-height: calc(100vh - 50px); }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:0 0 12px; padding:8px 10px 10px; }
+  legend { color:var(--muted); font-size:12px; padding:0 4px; text-transform:uppercase; letter-spacing:.04em; }
+  label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:5px 0; }
+  label > span { color:var(--muted); }
+  select, input[type=number], input[type=text] { background:#0e1418; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:4px 6px; max-width:180px; }
+  input[type=range] { width:160px; }
+  input[type=color] { width:44px; height:24px; border:none; background:none; }
+  button { background:#1d2730; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 9px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  section { padding:14px 16px; overflow:auto; }
+  .previews { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; }
+  .preview { text-align:center; }
+  .preview .cap { color:var(--muted); font-size:12px; margin-top:6px; }
+  .preview .warn { color:#ffb000; font-size:11px; max-width:260px; }
+  .screen { border-radius:50%; overflow:hidden; box-shadow:0 0 0 6px #1a1a1a, 0 0 0 7px #333; display:inline-block; line-height:0; }
+  .dash { margin-top:22px; }
+  .dash .panel { position:relative; background:linear-gradient(#1b1e21,#0f1113); border:1px solid #2b3036; border-radius:18px; padding:22px; display:inline-flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .dash .slotcap { color:var(--muted); font-size:11px; text-align:center; margin-top:4px; }
+  .problems { font-family:ui-monospace, Menlo, monospace; font-size:12px; color:#ffb000; white-space:pre-wrap; }
+  .ok { color:#2fbf71; }
+  textarea { width:100%; height:160px; background:#0e1418; color:var(--ink); border:1px solid var(--line); border-radius:6px; font:12px ui-monospace, Menlo, monospace; }
+  .note { color:var(--muted); font-size:12px; }
+  .sim-banner { background:#2a2f55; color:#cfd6ff; padding:6px 10px; border-radius:6px; display:inline-block; margin-bottom:10px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../../assets/omobd-icon.svg" alt="">
+  <h1>OMOBD Smart Gauge Designer</h1>
+  <span class="tag">same engine as the firmware</span>
+  <span class="note" id="engineInfo"></span>
+</header>
+<main>
+<aside>
+  <fieldset><legend>Gauge</legend>
+    <label><span>Vehicle profile</span><select id="profile"></select></label>
+    <label><span>Gauge position</span><select id="slot"></select></label>
+    <label><span>Measurement</span><select id="gauge"></select></label>
+    <label><span>Theme</span><select id="theme"></select></label>
+    <label><span>Units</span><select id="units"><option value="metric">Metric</option><option value="us">US</option></select></label>
+    <label><span>Display</span><select id="display"><option value="all">All sizes side by side</option></select></label>
+  </fieldset>
+  <fieldset><legend>Data</legend>
+    <div class="sim-banner">Simulated data, labelled SIM on every gauge</div>
+    <label><span>Scenario</span><select id="scenario"></select></label>
+    <label><span>Time</span><input type="range" id="time" min="0" max="120" step="0.25" value="55"></label>
+    <div class="row"><button id="play">▶ Play</button><span class="note" id="tlabel"></span></div>
+    <label><span>Manual value</span><input type="checkbox" id="manual"></label>
+    <label><span>Value</span><input type="range" id="value" min="0" max="1" step="0.001" value="0.5"></label>
+    <label><span>Severity (controller)</span><select id="severity"><option value="">from scenario</option><option value="0">none</option><option value="2">warning</option><option value="3">alarm</option></select></label>
+    <label><span>Link lost (stale)</span><input type="checkbox" id="stale"></label>
+  </fieldset>
+  <fieldset><legend>Touch (as the firmware handles it)</legend>
+    <div class="row">
+      <button data-g="tap">Tap: next</button><button data-g="double">Double tap: analog/digital</button>
+      <button data-g="left">Swipe ◀</button><button data-g="right">Swipe ▶</button>
+      <button data-g="up">Swipe ▲ bright</button><button data-g="down">Swipe ▼ dim</button>
+    </div>
+    <label><span>Brightness</span><input type="range" id="bright" min="0.1" max="1" step="0.05" value="1"></label>
+  </fieldset>
+  <fieldset><legend>Theme colours (edits apply everywhere)</legend>
+    <div id="colors"></div>
+    <label><span>Needle style</span><select id="needleStyle"><option>taper</option><option>bar</option><option>line</option></select></label>
+    <label><span>Numeral scale</span><input type="number" id="numScale" step="0.05" min="0.6" max="1.6"></label>
+    <label><span>Tick scale</span><input type="number" id="tickScale" step="0.05" min="0.5" max="1.6"></label>
+    <div class="row"><button id="exportTheme">Export theme JSON</button><button id="resetTheme">Reset</button></div>
+  </fieldset>
+  <fieldset><legend>Master design (all gauges, all sizes)</legend>
+    <label><span>Numeral radius</span><input type="number" id="m_num_r" step="2"></label>
+    <label><span>Numeral size</span><input type="number" id="m_num_size" step="1"></label>
+    <label><span>Needle length</span><input type="number" id="m_needle_len" step="2"></label>
+    <label><span>Major tick length</span><input type="number" id="m_tick_len" step="1"></label>
+    <label><span>Readout size</span><input type="number" id="m_readout" step="2"></label>
+    <div class="row"><button id="exportMaster">Export master.json</button></div>
+  </fieldset>
+  <fieldset><legend>Gauge definition</legend>
+    <textarea id="gaugeJson" spellcheck="false"></textarea>
+    <div class="row"><button id="applyGauge">Apply</button><button id="exportGauges">Export gauges.json</button><label style="margin:0"><input type="file" id="importFile" accept=".json"> </label></div>
+    <p class="note">Scales are display ranges only. Warning zones need a cited, validated source; alarm state comes from the controller.</p>
+  </fieldset>
+</aside>
+<section>
+  <div class="previews" id="previews"></div>
+  <h3>Layout check</h3>
+  <div class="problems" id="problems"></div>
+  <div class="dash">
+    <h3>Dashboard preview <select id="dash"></select></h3>
+    <p class="note">Physical sizes to scale from each board's <em>advertised</em> diameter (active areas not yet measured). Representative layout, original artwork.</p>
+    <div id="dashView"></div>
+  </div>
+</section>
+</main>
+<script type="module" src="designer.mjs"></script>
+</body>
+</html>

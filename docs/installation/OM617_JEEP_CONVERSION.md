@@ -85,3 +85,8 @@ Configure, calibrate and test exactly as in the
 [Vehicle testing](../testing/VEHICLE_TESTING.md). In the vehicle-testing log,
 record the conversion details from step 1: they are what makes your report
 useful to the next person.
+
+## 8. YJ builds: smart gauges
+
+Five 52 mm-class touchscreen gauges, speedometer and tachometer concepts, and the
+an example build (YJ, OM617 turbo, AX5): [Jeep Wrangler YJ smart gauges](WRANGLER_YJ_GAUGES.md).

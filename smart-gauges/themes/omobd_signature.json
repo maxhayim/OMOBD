@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "omobd_signature",
+  "name": "OMOBD Signature",
+  "description": "Original OMOBD look: black dial, high-contrast white markings, cyan accent needle and integrated digital readout.",
+  "font": {
+    "family": "'Helvetica Neue', Arial, sans-serif",
+    "weight": 600
+  },
+  "needle": {
+    "style": "taper"
+  },
+  "scale": {
+    "numerals": 1.0,
+    "label": 1.0,
+    "readout": 1.0,
+    "ticks": 1.0
+  },
+  "layers": {
+    "bezelOuter": true,
+    "bezelInner": true,
+    "ticksMinor": true,
+    "ticksIntermediate": true,
+    "numerals": true,
+    "label": true,
+    "units": true,
+    "secondary": true,
+    "readout": true,
+    "needle": true,
+    "needleShadow": true,
+    "needleCap": true,
+    "warning": true,
+    "connection": true
+  },
+  "colors": {
+    "background": "#000000",
+    "bezelOuter": "#2a3540",
+    "bezelInner": "#0d1620",
+    "face": "#05090d",
+    "tickMajor": "#f2f6f8",
+    "tickIntermediate": "#c9d4db",
+    "tickMinor": "#8ea3b0",
+    "numerals": "#f2f6f8",
+    "label": "#36e1d4",
+    "units": "#9fb3bf",
+    "secondary": "#9fb3bf",
+    "readout": "#ffffff",
+    "needle": "#36e1d4",
+    "needleShadow": "#000000",
+    "cap": "#1b252e",
+    "capRing": "#36e1d4",
+    "severityWarning": "#ffb000",
+    "severityAlarm": "#ff3030",
+    "stale": "#7a7a7a",
+    "statusOk": "#2fbf71",
+    "statusLost": "#ff3030",
+    "simulated": "#7fb2ff"
+  }
+}

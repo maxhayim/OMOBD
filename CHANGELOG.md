@@ -1,5 +1,20 @@
 # OMOBD changes
 
+## Unreleased: Smart Gauges prototype (2026-12-21)
+
+Software prototype; nothing has run on a display, been fitted or been in a vehicle.
+
+### Added
+- `smart-gauges/`: one master design (`design/master.json`, 1000-unit canvas, 20 layers), one rendering engine (`engine/gauge-engine.mjs`), gauge definitions (17, from existing `/api/live` keys; display ranges only, no thresholds), seven themes, five display definitions (Waveshare 1.75" AMOLED, 1.85", 2.1", 3.4", 4"), Mercedes W123 and Jeep YJ vehicle profiles, deterministic simulation scenarios.
+- Browser designer (`smart-gauges/designer/`): multi-resolution previews to scale, simulated data, touch simulation, theme/master/gauge editing with import/export, dashboard previews.
+- `tools/build-assets.mjs`: validates every gauge × theme × display × unit set (1,190 layouts), generates SVG previews, firmware display lists and JS→C++ parity vectors; `--check` for CI.
+- ESP32-S3-Touch-AMOLED-1.75 display-client firmware (`smart-gauges/firmware`, separate PlatformIO project, espressif32 8.0.0): anti-aliased rasteriser, `/api/live` polling with staleness, SIM mode, gestures, settings menu, USB console, burn-in pixel shift. Compile-verified only.
+- Tests: 19 engine tests (node), 15 firmware-core host tests (Unity); CI job `smart-gauges`.
+- Docs: Smart Gauges overview, display matrix, mechanical design, power, W123 and YJ builds, protocol, rendering/themes/designer, validation.
+
+### Changed
+- README, ROADMAP, docs index, OM617 installation guides, hardware requirements, web dashboard, development guide and validation status link the smart-gauge docs. No controller firmware changes.
+
 ## OMOBD 0.1.0 — OM617 foundation (2026-11-13, branch `omobd-dev`)
 
 Fork of preOBD (`preobd/preOBD` main at the fork point). Everything below this

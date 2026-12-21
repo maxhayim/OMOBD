@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "jeep_yj_om617_turbo",
+  "extends": "jeep_yj",
+  "name": "Example YJ build: OM617 turbo, AX5",
+  "status": "Proposed",
+  "engineProfile": "OM617",
+  "variant": "turbocharged",
+  "description": "Example build. Redline theme to sit beside black-and-red aftermarket gauges. First smart gauge in the leftmost (blanking-plug) position of the factory centre cluster (G01). Seven slots in all: G01-G05 small gauges (G01 leftmost), speedometer, tachometer. Any subset works.",
+  "defaults": {
+    "theme": "redline"
+  },
+  "slots": [
+    {
+      "slot": "G01",
+      "role": "Factory centre cluster, leftmost (blanking-plug) position: first build",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "boost",
+        "egt",
+        "oil_pressure",
+        "coolant",
+        "voltage"
+      ]
+    },
+    {
+      "slot": "G02",
+      "role": "Centre panel position 2",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "oil_pressure",
+        "oil_temp"
+      ]
+    },
+    {
+      "slot": "G03",
+      "role": "Centre panel position 3",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "coolant",
+        "trans_temp"
+      ]
+    },
+    {
+      "slot": "G04",
+      "role": "Centre panel position 4",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "voltage",
+        "engine_hours"
+      ]
+    },
+    {
+      "slot": "G05",
+      "role": "Centre panel position 5",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "fuel_level",
+        "clock",
+        "vacuum"
+      ]
+    },
+    {
+      "slot": "G06",
+      "role": "Speedometer",
+      "hardware": "esp32p4_touch_340",
+      "pages": [
+        "speed",
+        "engine_hours"
+      ]
+    },
+    {
+      "slot": "G07",
+      "role": "Tachometer",
+      "hardware": "esp32p4_touch_340",
+      "pages": [
+        "rpm",
+        "clock"
+      ]
+    }
+  ]
+}

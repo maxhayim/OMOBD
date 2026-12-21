@@ -1,0 +1,77 @@
+{
+  "$comment": "Display hardware definitions. A new display needs only an entry here. 'verified' lists what manufacturer pages state (checked 2026-12-21); 'unverified' lists what still needs a measurement or a source. nominalDiameterMm is the ADVERTISED size converted to mm and is used only to estimate pixel density until the active area is measured.",
+  "schema": 1,
+  "displays": [
+    {
+      "id": "esp32s3_amoled_175",
+      "name": "Waveshare ESP32-S3-Touch-AMOLED-1.75",
+      "url": "https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm",
+      "wiki": "https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75",
+      "soc": "ESP32-S3R8", "flashMB": 16, "psramMB": 8,
+      "panel": "AMOLED", "controller": "CO5300 (QSPI)", "touch": "CST9217 (I2C 0x5A), capacitive",
+      "width": 466, "height": 466, "advertisedIn": 1.75, "nominalDiameterMm": 44.45,
+      "safeRadius": 486, "offset": [0, 0], "rotation": 0,
+      "firmware": "compile-verified",
+      "status": "Manufacturer specifications verified",
+      "verified": ["ESP32-S3R8", "16 MB flash", "8 MB PSRAM", "466x466 AMOLED", "CO5300 QSPI", "CST9217 capacitive touch", "QMI8658 IMU", "PCF85063 RTC", "AXP2101 PMIC", "Wi-Fi 2.4 GHz + BLE 5"],
+      "unverified": ["active-area diameter", "glass diameter", "PCB diameter (brief: ~46 mm)", "front assembly diameter (brief: ~48.96 mm)", "thickness (brief: ~10.40 mm)", "brightness (700 cd/m2 only in a page summary)", "power draw", "operating temperature"],
+      "notes": ["Waveshare's wiki also names an FT3168 touch chip in one section; the example code, hardware list and HARDWARE_REFERENCE.md say CST9217."]
+    },
+    {
+      "id": "esp32s3_touch_185",
+      "name": "Waveshare ESP32-S3-Touch-LCD-1.85C",
+      "url": "https://www.waveshare.com/product/esp32-s3-touch-lcd-1.85c.htm",
+      "wiki": "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.85C",
+      "soc": "ESP32-S3R8", "flashMB": 16, "psramMB": 8,
+      "panel": "TFT LCD (wiki); IPS not stated", "controller": "ST77916 (QSPI)", "touch": "CST816 (I2C), capacitive per product page",
+      "width": 360, "height": 360, "advertisedIn": 1.85, "nominalDiameterMm": 46.99,
+      "safeRadius": 486, "offset": [0, 0], "rotation": 0,
+      "firmware": "proposed",
+      "status": "Manufacturer specifications verified",
+      "verified": ["ESP32-S3R8", "16 MB flash", "8 MB PSRAM", "360x360 round", "ST77916 QSPI", "CST816 touch", "PCF85063 RTC"],
+      "unverified": ["IPS (wiki says TFT)", "active-area diameter", "outline (wiki lists 58.0 mm R x 17.0 mm H, unlabelled)", "brightness", "power draw", "operating temperature"]
+    },
+    {
+      "id": "esp32s3_touch_210",
+      "name": "Waveshare ESP32-S3-Touch-LCD-2.1",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-2.1.htm",
+      "wiki": "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-2.1",
+      "soc": "ESP32-S3R8", "flashMB": 16, "psramMB": 8,
+      "panel": "IPS (product title) / TFT (wiki)", "controller": "ST7701 (RGB)", "touch": "CST820 (I2C), capacitive, single point",
+      "width": 480, "height": 480, "advertisedIn": 2.1, "nominalDiameterMm": 53.34,
+      "safeRadius": 486, "offset": [0, 0], "rotation": 0,
+      "firmware": "proposed",
+      "status": "Manufacturer specifications verified",
+      "verified": ["ESP32-S3R8", "16 MB flash", "8 MB PSRAM", "480x480 round", "ST7701 RGB", "CST820 touch (no multi-touch)", "QMI8658 IMU", "PCF85063 RTC"],
+      "unverified": ["IPS vs TFT", "active-area diameter", "outline (wiki: 75.00 mm R, unlabelled)", "brightness", "power draw", "operating temperature"]
+    },
+    {
+      "id": "esp32p4_touch_340",
+      "name": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C",
+      "url": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm",
+      "wiki": "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C",
+      "soc": "ESP32-P4NRW32 + ESP32-C6-MINI-1 (Wi-Fi 6 / BLE 5 over SDIO)", "flashMB": 32, "psramMB": 32,
+      "panel": "IPS, optically bonded toughened glass", "controller": "MIPI-DSI 2-lane (driver IC not stated)", "touch": "GT9271, up to 10 points (page summary)",
+      "width": 800, "height": 800, "advertisedIn": 3.4, "nominalDiameterMm": 86.36,
+      "safeRadius": 486, "offset": [0, 0], "rotation": 0,
+      "firmware": "proposed",
+      "status": "Manufacturer specifications verified",
+      "verified": ["ESP32-P4NRW32", "ESP32-C6 co-processor", "32 MB flash", "32 MB PSRAM", "800x800 IPS round", "MIPI-DSI", "optical bonding (product title)"],
+      "unverified": ["display area 87.60 mm and outline 115 x 115 mm (page summary only)", "300 cd/m2 (page summary only)", "touch IC/points (image alt text and summary)", "thickness", "power draw", "0-60 C (summary, not model-specific)"]
+    },
+    {
+      "id": "esp32p4_touch_400",
+      "name": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4C",
+      "url": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4c.htm",
+      "wiki": "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4C",
+      "soc": "ESP32-P4NRW32 + ESP32-C6-MINI-1", "flashMB": 32, "psramMB": 32,
+      "panel": "IPS round", "controller": "MIPI-DSI 2-lane (driver IC not stated)", "touch": "GT9271, up to 10 points (3.4C page, 4C option)",
+      "width": 720, "height": 720, "advertisedIn": 4.0, "nominalDiameterMm": 101.6,
+      "safeRadius": 486, "offset": [0, 0], "rotation": 0,
+      "firmware": "proposed",
+      "status": "Manufacturer specifications verified",
+      "verified": ["ESP32-P4NRW32", "ESP32-C6 co-processor", "32 MB flash", "32 MB PSRAM", "720x720 IPS round", "MIPI-DSI"],
+      "unverified": ["own product page unreadable (503/404)", "optical bonding and touch IC (from the 3.4C page only)", "display area 101.52 mm and outline 126 x 126 mm (page summary only)", "350 cd/m2 (summary only)", "thickness", "power draw"]
+    }
+  ]
+}

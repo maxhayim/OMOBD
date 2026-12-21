@@ -62,6 +62,38 @@ mock-ups. The dashboard is `dashboard/index.html`.
   (never as 0), stale-connection banner, validated settings with safe
   fallback, Wi-Fi supervision with fallback access point
 - ESP32 watchdog builds on both Arduino-ESP32 2.x and 3.x
+- **Smart Gauges (prototype):** round touchscreen gauges drawn from one master
+  design at every size, with seven themes, Mercedes W123 and Jeep YJ profiles,
+  a browser designer and ESP32-S3 AMOLED firmware ([below](#smart-gauges))
+
+## Smart Gauges
+
+<p>
+<img src="smart-gauges/artwork/generated/previews/by-theme/omobd_signature/rpm.svg" width="120" alt="RPM gauge">
+<img src="smart-gauges/artwork/generated/previews/by-theme/redline/boost.svg" width="120" alt="Boost gauge, Redline theme">
+<img src="smart-gauges/artwork/generated/previews/by-theme/mercedes_classic/combination.svg" width="120" alt="Combination gauge, Mercedes-Benz Classic theme">
+<img src="smart-gauges/artwork/generated/previews/by-theme/night/clock.svg" width="120" alt="Clock, Night theme">
+</p>
+
+Round capacitive-touch ESP32 displays that show OMOBD's measurements as
+analog or digital gauges, from a 52 mm auxiliary gauge to a 4-inch
+speedometer. **One master design, one rendering engine, one set of gauge
+definitions**: a new display needs a hardware entry, a new vehicle a
+profile, a new measurement a gauge definition, a new look a theme. The
+gauges read the controller's `/api/live` over its Wi-Fi and control nothing.
+
+| | |
+|---|---|
+| Displays | Waveshare round boards: 1.75" AMOLED (466 px, firmware compiles), 1.85" (360 px), 2.1" (480 px), 3.4" (800 px), 4" (720 px) |
+| Themes | OMOBD Signature, Mercedes-Benz Classic, Jeep YJ Classic, Redline, Modern Digital, Off-Road, Night |
+| Vehicles | Mercedes-Benz W123 (300D, turbo, vent gauge, cluster concepts); Jeep Wrangler YJ with OM617 turbo (up to seven displays) |
+| Tools | Browser designer with simulated data; generated previews; host and parity tests |
+| Status | **Software prototype.** Nothing has run on a display yet; no mechanical or vehicle testing |
+
+Start at [Smart Gauges](docs/hardware/SMART_GAUGES.md) (with
+[W123](docs/installation/MERCEDES_W123_GAUGES.md) and
+[YJ](docs/installation/WRANGLER_YJ_GAUGES.md) builds), or open the designer:
+`python3 -m http.server 8000`, then <http://localhost:8000/smart-gauges/designer/>.
 
 ## Requirements
 

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "mercedes_classic",
+  "name": "Mercedes-Benz Classic",
+  "description": "Period-inspired classic Mercedes-Benz instrument look (VDO-era): black face, white markings, orange needle, warm illumination, traditional typography. Original artwork; no manufacturer logos.",
+  "font": {
+    "family": "'Futura', 'DIN Alternate', 'Helvetica Neue', Arial, sans-serif",
+    "weight": 500
+  },
+  "needle": {
+    "style": "taper"
+  },
+  "scale": {
+    "numerals": 1.05,
+    "label": 1.0,
+    "readout": 1.0,
+    "ticks": 1.0
+  },
+  "layers": {
+    "bezelOuter": true,
+    "bezelInner": true,
+    "ticksMinor": true,
+    "ticksIntermediate": true,
+    "numerals": true,
+    "label": true,
+    "units": true,
+    "secondary": true,
+    "readout": true,
+    "needle": true,
+    "needleShadow": true,
+    "needleCap": true,
+    "warning": true,
+    "connection": true
+  },
+  "colors": {
+    "background": "#000000",
+    "bezelOuter": "#3a3a38",
+    "bezelInner": "#141412",
+    "face": "#0a0a09",
+    "tickMajor": "#f4f1e8",
+    "tickIntermediate": "#e6e1d3",
+    "tickMinor": "#bdb8aa",
+    "numerals": "#f4f1e8",
+    "label": "#f4f1e8",
+    "units": "#d8d2c2",
+    "secondary": "#d8d2c2",
+    "readout": "#ffd9a0",
+    "needle": "#ff7a1a",
+    "needleShadow": "#000000",
+    "cap": "#161616",
+    "capRing": "#2c2c2a",
+    "severityWarning": "#ffb000",
+    "severityAlarm": "#ff3030",
+    "stale": "#7a7a7a",
+    "statusOk": "#2fbf71",
+    "statusLost": "#ff3030",
+    "simulated": "#7fb2ff"
+  },
+  "inspiration": "classic Mercedes-Benz / VDO instruments"
+}

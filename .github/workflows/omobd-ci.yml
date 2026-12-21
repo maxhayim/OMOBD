@@ -58,3 +58,25 @@ jobs:
             .pio/build/esp32s3_omobd/firmware.bin
             .pio/build/esp32s3_omobd/bootloader.bin
             .pio/build/esp32s3_omobd/partitions.bin
+
+  smart-gauges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate smart-gauge sources; generated previews/display lists up to date
+        run: node smart-gauges/tools/build-assets.mjs --check
+      - name: Engine tests
+        run: node --test smart-gauges/tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install platformio
+      - name: Firmware core host tests
+        working-directory: smart-gauges/firmware
+        run: pio test -e native
+      - name: Build AMOLED-1.75 gauge firmware
+        working-directory: smart-gauges/firmware
+        run: pio run -e esp32s3_amoled_175

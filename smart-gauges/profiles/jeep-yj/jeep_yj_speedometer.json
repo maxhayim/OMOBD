@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "jeep_yj_speedometer",
+  "extends": "jeep_yj",
+  "name": "YJ speedometer",
+  "status": "Experimental concept",
+  "description": "Needs a verified speed source. The 3.4-inch board is larger than a 3-3/8 in opening; see docs/installation/WRANGLER_YJ_GAUGES.md.",
+  "slots": [
+    {
+      "slot": "G06",
+      "role": "Speedometer",
+      "hardware": "esp32p4_touch_340",
+      "pages": [
+        "speed",
+        "engine_hours"
+      ]
+    }
+  ]
+}

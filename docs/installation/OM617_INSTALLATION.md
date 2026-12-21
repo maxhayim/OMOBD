@@ -122,3 +122,8 @@ unit**; and pick the profile under **Settings → Engine profile**.
 ## 10. Vehicle testing
 
 Follow [Vehicle testing](../testing/VEHICLE_TESTING.md), starting stationary.
+
+## 11. Optional: smart gauges
+
+Round touchscreen gauges for the W123 (air-vent gauge, cluster concepts) read
+this controller over Wi-Fi: [Mercedes-Benz W123 smart gauges](MERCEDES_W123_GAUGES.md).

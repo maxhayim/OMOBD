@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "mercedes_w123",
+  "extends": "universal",
+  "name": "Mercedes-Benz W123 (base)",
+  "status": "Proposed",
+  "description": "W123 base: classic theme, metric units. Instrument sizes are owner-reported and unverified (docs/installation/MERCEDES_W123_GAUGES.md).",
+  "defaults": {
+    "theme": "mercedes_classic"
+  }
+}

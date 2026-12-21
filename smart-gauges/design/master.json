@@ -1,0 +1,192 @@
+{
+  "$comment": "OMOBD Smart Gauge master design. The ONE authoritative artwork: every gauge, theme, vehicle and display size is drawn from these proportions by engine/gauge-engine.mjs. Units are master units on a 1000 x 1000 canvas (centre 500,500, nominal radius 500). Angles: degrees, 0 = 3 o'clock, positive = clockwise (screen coordinates). Sizes in a sub-dial scale with its radius (R/500).",
+  "schema": 1,
+  "canvas": 1000,
+  "center": [
+    500,
+    500
+  ],
+  "radius": 500,
+  "safeRadius": 486,
+  "layers": {
+    "background": {
+      "order": 1,
+      "r": 500
+    },
+    "bezelOuter": {
+      "order": 2,
+      "r0": 470,
+      "r1": 500
+    },
+    "bezelInner": {
+      "order": 3,
+      "r0": 456,
+      "r1": 470
+    },
+    "face": {
+      "order": 4,
+      "r": 456
+    },
+    "ticksMajor": {
+      "order": 5,
+      "rOuter": 440,
+      "length": 50,
+      "width": 11
+    },
+    "ticksIntermediate": {
+      "order": 6,
+      "rOuter": 440,
+      "length": 34,
+      "width": 7
+    },
+    "ticksMinor": {
+      "order": 7,
+      "rOuter": 440,
+      "length": 20,
+      "width": 4
+    },
+    "numerals": {
+      "order": 8,
+      "r": 338,
+      "size": 66
+    },
+    "zonesWarning": {
+      "order": 9,
+      "r0": 440,
+      "r1": 452
+    },
+    "zonesCritical": {
+      "order": 10,
+      "r0": 440,
+      "r1": 452
+    },
+    "label": {
+      "order": 11,
+      "y": 318,
+      "size": 54
+    },
+    "units": {
+      "order": 12,
+      "y": 378,
+      "size": 40
+    },
+    "secondary": {
+      "order": 13,
+      "y": 760,
+      "size": 40
+    },
+    "readout": {
+      "order": 14,
+      "y": 676,
+      "size": 104
+    },
+    "needle": {
+      "order": 15,
+      "length": 420,
+      "tail": 86,
+      "widthBase": 24,
+      "widthTip": 7
+    },
+    "needleShadow": {
+      "order": 16,
+      "dx": 7,
+      "dy": 9
+    },
+    "needleCap": {
+      "order": 17,
+      "r": 40,
+      "ring": 10
+    },
+    "warning": {
+      "order": 18,
+      "y": 240,
+      "size": 40
+    },
+    "connection": {
+      "order": 19,
+      "y": 862,
+      "r": 15
+    },
+    "touch": {
+      "order": 20
+    }
+  },
+  "digital": {
+    "ring": {
+      "r0": 404,
+      "r1": 444,
+      "start": 135,
+      "sweep": 270
+    },
+    "readout": {
+      "y": 560,
+      "size": 190
+    },
+    "label": {
+      "y": 330,
+      "size": 60
+    },
+    "units": {
+      "y": 680,
+      "size": 52
+    }
+  },
+  "clock": {
+    "hourHand": {
+      "length": 250,
+      "widthBase": 26,
+      "widthTip": 12
+    },
+    "minuteHand": {
+      "length": 400,
+      "widthBase": 18,
+      "widthTip": 6
+    },
+    "numerals": {
+      "r": 350,
+      "size": 72
+    }
+  },
+  "combo": {
+    "$comment": "Three-in-one instrument (classic left-cluster arrangement): one wide arc on top, two small dials below. Regions are sub-dials: centre and radius in master units plus their own sweep.",
+    "regions": {
+      "top": {
+        "cx": 500,
+        "cy": 560,
+        "R": 380,
+        "start": 215,
+        "sweep": 110,
+        "labelDy": -150,
+        "readout": false
+      },
+      "left": {
+        "cx": 312,
+        "cy": 655,
+        "R": 175,
+        "start": 135,
+        "sweep": 270,
+        "readout": false,
+        "labelDy": 78
+      },
+      "right": {
+        "cx": 688,
+        "cy": 655,
+        "R": 175,
+        "start": 135,
+        "sweep": 270,
+        "readout": false,
+        "labelDy": 78
+      }
+    }
+  },
+  "readability": {
+    "$comment": "Minimum physical text heights (mm) and touch target (mm). Text below these is enlarged; scale numerals that then collide are thinned (every 2nd, then every 3rd...). Minor ticks closer than minTickGapMm are dropped.",
+    "minNumeralMm": 2.4,
+    "minLabelMm": 2.0,
+    "minReadoutMm": 4.0,
+    "minTickGapMm": 0.7,
+    "minLineWidthPx": 1,
+    "minTouchMm": 9.0,
+    "textGapPx": 3
+  }
+}

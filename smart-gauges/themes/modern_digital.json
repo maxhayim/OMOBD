@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "modern_digital",
+  "name": "Modern Digital",
+  "description": "Minimal: thin markings, no bezels, large numbers, cyan progress accents.",
+  "font": {
+    "family": "'Helvetica Neue', Arial, sans-serif",
+    "weight": 300
+  },
+  "needle": {
+    "style": "line"
+  },
+  "scale": {
+    "numerals": 1.0,
+    "label": 1.0,
+    "readout": 1.1,
+    "ticks": 0.7
+  },
+  "layers": {
+    "bezelOuter": false,
+    "bezelInner": false,
+    "ticksMinor": true,
+    "ticksIntermediate": false,
+    "numerals": true,
+    "label": true,
+    "units": true,
+    "secondary": true,
+    "readout": true,
+    "needle": true,
+    "needleShadow": false,
+    "needleCap": true,
+    "warning": true,
+    "connection": true
+  },
+  "colors": {
+    "background": "#000000",
+    "bezelOuter": "#000000",
+    "bezelInner": "#000000",
+    "face": "#000000",
+    "tickMajor": "#e8eef2",
+    "tickIntermediate": "#5b6b75",
+    "tickMinor": "#3a464d",
+    "numerals": "#c4d0d6",
+    "label": "#8fd3ff",
+    "units": "#8a9aa3",
+    "secondary": "#8a9aa3",
+    "readout": "#ffffff",
+    "needle": "#8fd3ff",
+    "needleShadow": "#000000",
+    "cap": "#000000",
+    "capRing": "#8fd3ff",
+    "ring": "#8fd3ff",
+    "ringTrack": "#1a2328",
+    "severityWarning": "#ffb000",
+    "severityAlarm": "#ff3030",
+    "stale": "#7a7a7a",
+    "statusOk": "#2fbf71",
+    "statusLost": "#ff3030",
+    "simulated": "#7fb2ff"
+  }
+}

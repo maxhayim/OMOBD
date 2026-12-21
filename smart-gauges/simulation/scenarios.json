@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "$comment": "Deterministic simulated telemetry for previews, tests and firmware SIM mode. Values are in /api/live base units (\u00b0C, bar, V, rpm, %). Keyframes [seconds, value] are linearly interpolated; null means the sensor reports no reading. Scenarios loop. Simulated data is always labelled SIM. Values are illustrative only: they are not specifications or thresholds for any engine.",
+  "scenarios": [
+    {
+      "id": "warmup_drive",
+      "name": "Start, warm-up, drive, boost",
+      "duration": 120,
+      "tracks": {
+        "ENGINE_RPM": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            180
+          ],
+          [
+            4,
+            750
+          ],
+          [
+            30,
+            780
+          ],
+          [
+            40,
+            1800
+          ],
+          [
+            55,
+            2900
+          ],
+          [
+            60,
+            2200
+          ],
+          [
+            80,
+            3400
+          ],
+          [
+            90,
+            1500
+          ],
+          [
+            110,
+            800
+          ],
+          [
+            120,
+            0
+          ]
+        ],
+        "OIL_PRESSURE": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0.4
+          ],
+          [
+            5,
+            3.6
+          ],
+          [
+            30,
+            3.0
+          ],
+          [
+            55,
+            3.8
+          ],
+          [
+            90,
+            3.1
+          ],
+          [
+            110,
+            1.6
+          ],
+          [
+            120,
+            0
+          ]
+        ],
+        "COOLANT_TEMP": [
+          [
+            0,
+            18
+          ],
+          [
+            60,
+            72
+          ],
+          [
+            100,
+            86
+          ],
+          [
+            120,
+            88
+          ]
+        ],
+        "OIL_TEMP": [
+          [
+            0,
+            18
+          ],
+          [
+            60,
+            55
+          ],
+          [
+            120,
+            82
+          ]
+        ],
+        "EGT": [
+          [
+            0,
+            20
+          ],
+          [
+            4,
+            180
+          ],
+          [
+            30,
+            260
+          ],
+          [
+            55,
+            520
+          ],
+          [
+            60,
+            430
+          ],
+          [
+            80,
+            610
+          ],
+          [
+            90,
+            360
+          ],
+          [
+            120,
+            220
+          ]
+        ],
+        "PRIMARY_BATTERY": [
+          [
+            0,
+            12.6
+          ],
+          [
+            2,
+            10.4
+          ],
+          [
+            4,
+            14.3
+          ],
+          [
+            110,
+            14.1
+          ],
+          [
+            120,
+            12.7
+          ]
+        ],
+        "FUEL_LEVEL": [
+          [
+            0,
+            63
+          ],
+          [
+            120,
+            61
+          ]
+        ],
+        "INTAKE_AIR_TEMP": [
+          [
+            0,
+            15
+          ],
+          [
+            80,
+            38
+          ],
+          [
+            120,
+            30
+          ]
+        ],
+        "TRANS_TEMP": [
+          [
+            0,
+            18
+          ],
+          [
+            120,
+            64
+          ]
+        ],
+        "derived.boost": [
+          [
+            0,
+            0
+          ],
+          [
+            40,
+            0.15
+          ],
+          [
+            55,
+            0.62
+          ],
+          [
+            60,
+            0.3
+          ],
+          [
+            80,
+            0.75
+          ],
+          [
+            90,
+            0.05
+          ],
+          [
+            120,
+            0
+          ]
+        ],
+        "derived.vacuum": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0.62
+          ],
+          [
+            30,
+            0.65
+          ],
+          [
+            40,
+            0.2
+          ],
+          [
+            90,
+            0.5
+          ],
+          [
+            120,
+            0
+          ]
+        ],
+        "derived.engineHours": [
+          [
+            0,
+            1234.5
+          ],
+          [
+            120,
+            1234.53
+          ]
+        ]
+      }
+    },
+    {
+      "id": "faults",
+      "name": "Sensor faults and recovery",
+      "duration": 40,
+      "faults": [
+        {
+          "key": "OIL_PRESSURE",
+          "from": 10,
+          "to": 20,
+          "health": "fault"
+        },
+        {
+          "key": "EGT",
+          "from": 15,
+          "to": 30,
+          "health": "no_reading"
+        },
+        {
+          "key": "COOLANT_TEMP",
+          "from": 25,
+          "to": 35,
+          "health": "out_of_range"
+        }
+      ],
+      "tracks": {
+        "ENGINE_RPM": [
+          [
+            0,
+            800
+          ],
+          [
+            40,
+            800
+          ]
+        ],
+        "OIL_PRESSURE": [
+          [
+            0,
+            3.0
+          ],
+          [
+            40,
+            3.0
+          ]
+        ],
+        "EGT": [
+          [
+            0,
+            240
+          ],
+          [
+            40,
+            240
+          ]
+        ],
+        "COOLANT_TEMP": [
+          [
+            0,
+            85
+          ],
+          [
+            40,
+            85
+          ]
+        ],
+        "PRIMARY_BATTERY": [
+          [
+            0,
+            14.1
+          ],
+          [
+            40,
+            14.1
+          ]
+        ],
+        "derived.boost": [
+          [
+            0,
+            0
+          ],
+          [
+            40,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "severity",
+      "name": "Controller warning and alarm states",
+      "duration": 30,
+      "severity": [
+        {
+          "key": "COOLANT_TEMP",
+          "from": 8,
+          "to": 16,
+          "severity": 2
+        },
+        {
+          "key": "COOLANT_TEMP",
+          "from": 16,
+          "to": 24,
+          "severity": 3
+        }
+      ],
+      "tracks": {
+        "COOLANT_TEMP": [
+          [
+            0,
+            85
+          ],
+          [
+            30,
+            85
+          ]
+        ],
+        "ENGINE_RPM": [
+          [
+            0,
+            900
+          ],
+          [
+            30,
+            900
+          ]
+        ],
+        "OIL_PRESSURE": [
+          [
+            0,
+            2.8
+          ],
+          [
+            30,
+            2.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "link_loss",
+      "name": "Controller link loss and reconnect",
+      "duration": 30,
+      "offline": [
+        [
+          10,
+          18
+        ]
+      ],
+      "tracks": {
+        "ENGINE_RPM": [
+          [
+            0,
+            1500
+          ],
+          [
+            30,
+            2100
+          ]
+        ],
+        "derived.boost": [
+          [
+            0,
+            0.2
+          ],
+          [
+            30,
+            0.5
+          ]
+        ],
+        "EGT": [
+          [
+            0,
+            350
+          ],
+          [
+            30,
+            450
+          ]
+        ]
+      }
+    }
+  ]
+}

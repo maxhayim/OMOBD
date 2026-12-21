@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "jeep_yj_center_panel",
+  "extends": "jeep_yj",
+  "name": "YJ five-gauge centre panel",
+  "status": "Proposed",
+  "description": "Five 52 mm-class gauges. Any position can show any measurement: pages are a starting point, cycled with a tap.",
+  "slots": [
+    {
+      "slot": "G01",
+      "role": "Centre panel position 1",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "fuel_level",
+        "clock"
+      ]
+    },
+    {
+      "slot": "G02",
+      "role": "Centre panel position 2",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "oil_pressure",
+        "oil_temp"
+      ]
+    },
+    {
+      "slot": "G03",
+      "role": "Centre panel position 3",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "coolant",
+        "trans_temp"
+      ]
+    },
+    {
+      "slot": "G04",
+      "role": "Centre panel position 4",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "voltage",
+        "engine_hours"
+      ]
+    },
+    {
+      "slot": "G05",
+      "role": "Centre panel position 5",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "boost",
+        "egt",
+        "vacuum"
+      ]
+    }
+  ]
+}

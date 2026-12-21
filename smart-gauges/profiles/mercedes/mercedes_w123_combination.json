@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "mercedes_w123_combination",
+  "extends": "mercedes_w123",
+  "name": "W123 left combination instrument",
+  "status": "Experimental concept",
+  "description": "Replacement-display concept for the left combination instrument. Primary instruments stay experimental until independently engineered and validated; keep factory warning lamps.",
+  "slots": [
+    {
+      "slot": "G01",
+      "role": "Left combination instrument",
+      "hardware": "esp32p4_touch_340",
+      "pages": [
+        "combination",
+        "oil_pressure",
+        "coolant",
+        "fuel_level"
+      ]
+    }
+  ]
+}

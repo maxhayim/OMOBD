@@ -13,6 +13,9 @@ What has and has not been verified, as of the first OMOBD milestone
 | preOBD host test suite with OMOBD changes | `pio test -e native` | ✅ all pass (see CHANGELOG for counts) |
 | OMOBD host tests (derived values, settings, live JSON, history, mock streams, presets, profile import) | `pio test -e native -f "test_omobd_*"` | ✅ all pass |
 | Engine profiles vs firmware registries | `tools/omobd/validate_profiles.py` + unit tests | ✅ |
+| Smart gauge engine, sources and generated files (2026-12-21) | `node smart-gauges/tools/build-assets.mjs --check`, `node --test smart-gauges/tests/*.test.mjs` | ✅ 1,190 layouts checked; 19 tests pass |
+| Smart gauge firmware core (2026-12-21) | `pio test -e native` in `smart-gauges/firmware` | ✅ 15 tests pass, incl. JS↔C++ parity |
+| Smart gauge firmware, AMOLED-1.75 (2026-12-21) | `pio run -e esp32s3_amoled_175` (espressif32 8.0.0, Arduino-ESP32 3.3.12) | ✅ builds (RAM 15.1 %, flash 24.1 %) |
 
 ## Not yet verified on hardware
 
@@ -29,6 +32,7 @@ What has and has not been verified, as of the first OMOBD milestone
 | Any OM617 installation (factory or Jeep) | [vehicle testing](VEHICLE_TESTING.md) |
 | RPM calibration on an OM617 | reference tach comparison |
 | BLE ELM327 emulation alongside Wi-Fi (Torque, OBD Fusion) | phone test with both links |
+| Smart gauges on any display; touch; live link; multiple gauges; fit; power | [smart gauge validation](SMART_GAUGE_VALIDATION.md#physical-tests-still-to-do) |
 
 ## Test log
 

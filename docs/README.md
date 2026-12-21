@@ -24,6 +24,7 @@ OMOBD-specific documentation. Everything else on this page is preOBD's and appli
 - **Calibration:** [Sensors](calibration/SENSOR_CALIBRATION.md) · [RPM](calibration/RPM_CALIBRATION.md) · [Alarm thresholds](calibration/ALARM_THRESHOLDS.md)
 - **Testing:** [Bench](testing/BENCH_TESTING.md) · [Vehicle](testing/VEHICLE_TESTING.md) · [Hardware validation status](testing/HARDWARE_VALIDATION_STATUS.md)
 - **Software:** [Web dashboard and API](omobd/WEB_DASHBOARD.md) · [Virtual OBD](omobd/VIRTUAL_OBD.md) · [Reliability](omobd/RELIABILITY.md) · [Development](omobd/DEVELOPMENT.md) · [Troubleshooting](omobd/TROUBLESHOOTING.md)
+- **Smart Gauges:** [Overview](hardware/SMART_GAUGES.md) · [Display matrix](hardware/ROUND_TOUCH_DISPLAYS.md) · [Mechanical](hardware/GAUGE_MECHANICAL_DESIGN.md) · [Power](hardware/GAUGE_POWER_REQUIREMENTS.md) · [W123 gauges](installation/MERCEDES_W123_GAUGES.md) · [YJ gauges](installation/WRANGLER_YJ_GAUGES.md) · [Protocol](omobd/SMART_GAUGE_PROTOCOL.md) · [Rendering, themes, designer](omobd/SMART_GAUGE_RENDERING.md) · [Validation](testing/SMART_GAUGE_VALIDATION.md)
 - **Licensing:** [Licensing and attribution](LICENSING.md)
 
 ## How preOBD Works

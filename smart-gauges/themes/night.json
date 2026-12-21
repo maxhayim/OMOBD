@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "night",
+  "name": "Night",
+  "description": "Low-glare night palette: red/amber markings on true black (AMOLED pixels off), no bright surfaces. Pair with low brightness.",
+  "font": {
+    "family": "'Helvetica Neue', Arial, sans-serif",
+    "weight": 600
+  },
+  "needle": {
+    "style": "taper"
+  },
+  "scale": {
+    "numerals": 1.0,
+    "label": 1.0,
+    "readout": 1.0,
+    "ticks": 1.0
+  },
+  "layers": {
+    "bezelOuter": false,
+    "bezelInner": false,
+    "ticksMinor": true,
+    "ticksIntermediate": true,
+    "numerals": true,
+    "label": true,
+    "units": true,
+    "secondary": true,
+    "readout": true,
+    "needle": true,
+    "needleShadow": false,
+    "needleCap": true,
+    "warning": true,
+    "connection": true
+  },
+  "colors": {
+    "background": "#000000",
+    "bezelOuter": "#000000",
+    "bezelInner": "#000000",
+    "face": "#000000",
+    "tickMajor": "#ff5a3c",
+    "tickIntermediate": "#d84a32",
+    "tickMinor": "#a83a28",
+    "numerals": "#ff6a4a",
+    "label": "#ffa040",
+    "units": "#e05a40",
+    "secondary": "#e05a40",
+    "readout": "#ff8a50",
+    "needle": "#ffa040",
+    "needleShadow": "#000000",
+    "cap": "#000000",
+    "capRing": "#ff6a4a",
+    "ring": "#ff6a4a",
+    "ringTrack": "#2a0c06",
+    "severityWarning": "#ffb000",
+    "severityAlarm": "#ff3030",
+    "stale": "#6a3a30",
+    "statusOk": "#a0a000",
+    "statusLost": "#ff3030",
+    "simulated": "#a080ff"
+  }
+}

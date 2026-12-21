@@ -19,6 +19,7 @@ OMOBD is preOBD plus a thin layer. Read preOBD's
 | `scripts/omobd_embed_dashboard.py` | Builds `dashboard_html.h` (runs automatically in the OMOBD build) |
 | `tools/omobd/` | Profile validator and its tests |
 | `test/test_omobd_*` | Host tests |
+| `smart-gauges/` | Smart gauge engine, designer, sources and display firmware (separate PlatformIO project in `smart-gauges/firmware`); see [rendering](SMART_GAUGE_RENDERING.md) |
 
 The pure modules compile only for OMOBD builds and host tests (guarded by
 `OMOBD_WEB_DASHBOARD || NATIVE_TEST`), so other preOBD boards produce the
@@ -37,6 +38,9 @@ python3 tools/omobd/validate_profiles.py
 python3 -m unittest discover -s tools/omobd
 python3 tools/check_layering.py
 python3 tools/check_docs.py
+node smart-gauges/tools/build-assets.mjs --check  # smart gauges: sources + generated files
+node --test smart-gauges/tests/*.test.mjs
+(cd smart-gauges/firmware && pio test -e native && pio run)
 ```
 
 Use a PlatformIO build directory outside cloud-synced folders if builds are

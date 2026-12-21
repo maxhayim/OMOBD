@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "mercedes_w123_tachometer",
+  "extends": "mercedes_w123",
+  "name": "W123 right tachometer / clock",
+  "status": "Experimental concept",
+  "slots": [
+    {
+      "slot": "G03",
+      "role": "Right tachometer / clock",
+      "hardware": "esp32p4_touch_340",
+      "pages": [
+        "rpm",
+        "clock",
+        "engine_hours"
+      ]
+    }
+  ]
+}

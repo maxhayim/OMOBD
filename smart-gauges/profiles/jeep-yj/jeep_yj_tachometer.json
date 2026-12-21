@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "jeep_yj_tachometer",
+  "extends": "jeep_yj",
+  "name": "YJ tachometer",
+  "status": "Experimental concept",
+  "slots": [
+    {
+      "slot": "G07",
+      "role": "Tachometer",
+      "hardware": "esp32p4_touch_340",
+      "pages": [
+        "rpm",
+        "clock"
+      ]
+    }
+  ]
+}

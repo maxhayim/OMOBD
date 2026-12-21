@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "mercedes_w123_300d_turbo",
+  "extends": "mercedes_w123",
+  "name": "W123 300D Turbodiesel (OM617 turbo)",
+  "status": "Proposed",
+  "engineProfile": "OM617",
+  "variant": "turbocharged",
+  "slots": [
+    {
+      "slot": "G01",
+      "role": "Air-vent gauge",
+      "hardware": "esp32s3_amoled_175",
+      "pages": [
+        "boost",
+        "egt",
+        "oil_pressure",
+        "coolant",
+        "voltage",
+        "clock"
+      ]
+    }
+  ]
+}
