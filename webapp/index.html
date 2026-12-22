@@ -3,42 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>preOBD — Web Bluetooth</title>
+<title>OMOBD Bluetooth app</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1E351E">
+<meta name="theme-color" content="#0f161d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="preOBD">
+<meta name="apple-mobile-web-app-title" content="OMOBD">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* The colours of the website, site/style.css. */
   :root {
-    --brand: #2B4A2B;
-    --brand-light: #3D6B3D;
-    --brand-dark: #1E351E;
-    --bg: #F0E8D8;
-    --surface: #F5EDE0;
-    --surface-raised: #FAF4EA;
-    --border: #C8B896;
-    --border-light: #DDD0B8;
-    --text: #2B4A2B;
-    --text-light: #5A7A5A;
-    --dim: #8A7A66;
-    --dim-light: #B0A090;
-    --green: #3D6B3D;
-    --yellow: #B8860B;
-    --red: #A03030;
-    --blue: #3A6B8A;
-    --terminal-bg: #141E14;
-    --terminal-text: #C8BC9A;
+    color-scheme: dark;
+    accent-color: #3fe0d0;
+    --brand: #3fe0d0;
+    --brand-light: #3fe0d0;
+    --brand-dark: #0b1117;
+    --on-brand: #08110f;
+    --bg: #0f161d;
+    --surface: #17212b;
+    --surface-raised: #1c2833;
+    --surface-hover: #243342;
+    --border: #3a4957;
+    --border-light: #283440;
+    --text: #eaf0f4;
+    --text-light: #c3ced6;
+    --dim: #a0adb8;
+    --dim-light: #8b9aa7;
+    --green: #56dba0;
+    --yellow: #f2b84b;
+    --red: #ff7b7b;
+    --blue: #6fb2f0;
+    --terminal-bg: #0a1015;
+    --terminal-text: #d5dee5;
     --mono: 'DM Mono', 'Courier New', monospace;
     --sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-    --shadow-sm: 0 1px 3px rgba(27,48,27,0.08), 0 1px 2px rgba(27,48,27,0.06);
-    --shadow-md: 0 4px 12px rgba(27,48,27,0.10), 0 2px 4px rgba(27,48,27,0.06);
-    --shadow-inset: inset 0 1px 3px rgba(27,48,27,0.12);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-inset: inset 0 1px 3px rgba(0,0,0,0.12);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,8 +57,6 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    /* Subtle noise texture via SVG data URI */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 
   /* ── Header ───────────────────────────────────────────────── */
@@ -72,12 +76,9 @@
 
   .header-left { display: flex; align-items: center; gap: 14px; }
   .header-logo {
-    height: 30px;
-    width: auto;
-    /* Render the green-on-beige logo naturally on the dark header via a beige backing */
-    background: #EDE0C8;
-    border-radius: 6px;
-    padding: 3px 6px;
+    display: block;
+    width: 36px;
+    height: 36px;
   }
 
   .header-divider {
@@ -87,21 +88,11 @@
   }
 
   header h1 {
-    font-size: 16px;
-    font-weight: 400;
-    color: rgba(255,255,255,0.92);
-    letter-spacing: 0.01em;
-    /* "pre" is light, "OBD" is bold — mirroring the logo wordmark */
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
   }
-  header h1 .wordmark-pre {
-    font-weight: 300;
-    color: rgba(255,255,255,0.65);
-  }
-  header h1 .wordmark-obd {
-    font-weight: 700;
-    color: rgba(255,255,255,0.95);
-    letter-spacing: 0.04em;
-  }
+  .header-home { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 
   .connection-badge {
     display: flex;
@@ -121,13 +112,13 @@
     transition: background 0.3s;
   }
   .status-dot.connected {
-    background: #5CC95C;
-    box-shadow: 0 0 0 2px rgba(92,201,92,0.25), 0 0 8px rgba(92,201,92,0.5);
+    background: #3fe0d0;
+    box-shadow: 0 0 0 2px rgba(63,224,208,0.25), 0 0 8px rgba(63,224,208,0.5);
     animation: pulse-led 2.5s ease-in-out infinite;
   }
   @keyframes pulse-led {
-    0%, 100% { box-shadow: 0 0 0 2px rgba(92,201,92,0.25), 0 0 8px rgba(92,201,92,0.5); }
-    50%       { box-shadow: 0 0 0 3px rgba(92,201,92,0.15), 0 0 14px rgba(92,201,92,0.7); }
+    0%, 100% { box-shadow: 0 0 0 2px rgba(63,224,208,0.25), 0 0 8px rgba(63,224,208,0.5); }
+    50%       { box-shadow: 0 0 0 3px rgba(63,224,208,0.15), 0 0 14px rgba(63,224,208,0.7); }
   }
 
   .status-text { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6); letter-spacing: 0.02em; }
@@ -137,6 +128,7 @@
 
   /* ── Buttons ──────────────────────────────────────────────── */
   .btn {
+    background: transparent;
     padding: 7px 16px;
     border-radius: 5px;
     font-family: var(--sans);
@@ -156,10 +148,10 @@
   .btn.primary {
     background: var(--brand-light);
     border-color: var(--brand);
-    color: #fff;
-    box-shadow: 0 1px 3px rgba(27,48,27,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+    color: var(--on-brand);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
   }
-  .btn.primary:hover { background: #487048; border-color: #3D6B3D; box-shadow: 0 2px 6px rgba(27,48,27,0.35), inset 0 1px 0 rgba(255,255,255,0.12); }
+  .btn.primary:hover { background: #6fe6da; border-color: #6fe6da; box-shadow: 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12); }
 
   .btn.secondary {
     background: var(--surface-raised);
@@ -167,24 +159,26 @@
     color: var(--text);
     box-shadow: var(--shadow-sm);
   }
-  .btn.secondary:hover { background: #fff; border-color: var(--brand-light); }
+  .btn.secondary:hover { background: var(--surface-hover); border-color: var(--brand-light); }
 
   .btn.ghost {
     background: transparent;
     border-color: rgba(255,255,255,0.2);
     color: rgba(255,255,255,0.8);
   }
+  .btn.ghost.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 600; }
+  .btn.ghost.primary:hover { background: #6fe6da; border-color: #6fe6da; }
   .btn.ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); }
 
   .btn.danger {
     background: transparent;
-    border-color: rgba(160,48,48,0.5);
+    border-color: rgba(255,123,123,0.5);
     color: var(--red);
   }
-  .btn.danger:hover { background: rgba(160,48,48,0.08); border-color: var(--red); }
+  .btn.danger:hover { background: rgba(255,123,123,0.08); border-color: var(--red); }
 
-  .btn.disconnect { /* alias */ background: transparent; border-color: rgba(160,48,48,0.5); color: #d07070; }
-  .btn.disconnect:hover { background: rgba(160,48,48,0.1); border-color: #d07070; }
+  .btn.disconnect { /* alias */ background: transparent; border-color: rgba(255,123,123,0.5); color: #ff9a9a; }
+  .btn.disconnect:hover { background: rgba(255,123,123,0.1); border-color: #ff9a9a; }
 
   .hidden { display: none !important; }
 
@@ -261,7 +255,7 @@
     gap: 4px;
     transition: background 0.15s;
   }
-  .status-item:hover { background: #fff; }
+  .status-item:hover { background: var(--surface-hover); }
 
   .status-item label {
     font-size: 9px;
@@ -301,8 +295,8 @@
     margin-bottom: 12px;
   }
   .status-health.ok {
-    background: rgba(61,107,61,0.10);
-    border: 1px solid rgba(61,107,61,0.35);
+    background: rgba(63,224,208,0.10);
+    border: 1px solid rgba(63,224,208,0.35);
   }
   .status-health.firing {
     border: 1.5px solid var(--red);
@@ -314,12 +308,12 @@
   }
   .status-health.ok .health-dot {
     background: var(--brand-light);
-    box-shadow: 0 0 0 3px rgba(61,107,61,0.18);
+    box-shadow: 0 0 0 3px rgba(63,224,208,0.18);
     animation: blinkDot 2.4s ease-in-out infinite;
   }
   .status-health.firing .health-dot {
     background: var(--red);
-    box-shadow: 0 0 0 4px rgba(160,48,48,0.18);
+    box-shadow: 0 0 0 4px rgba(255,123,123,0.18);
     animation: blinkDot 0.9s ease-in-out infinite;
   }
   .status-health .health-text { flex: 1; min-width: 0; }
@@ -348,7 +342,7 @@
     cursor: pointer;
     transition: background 0.15s;
   }
-  .status-health .health-review:hover { background: #862828; }
+  .status-health .health-review:hover { background: #ff9a9a; }
   /* Acknowledge (#441): outlined red beside Review; disabled + muted once every
      held alarm is acked (the label then carries the remaining time). */
   .status-health .health-ack {
@@ -378,8 +372,8 @@
     font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--red);
-    background: rgba(160,48,48,0.12);
-    border: 1px solid rgba(160,48,48,0.35);
+    background: rgba(255,123,123,0.12);
+    border: 1px solid rgba(255,123,123,0.35);
     border-radius: 4px;
     padding: 1px 6px;
     margin-left: 6px;
@@ -392,7 +386,7 @@
   }
   .status-health.warning .health-dot {
     background: var(--yellow);
-    box-shadow: 0 0 0 4px rgba(184,134,11,0.18);
+    box-shadow: 0 0 0 4px rgba(242,184,75,0.18);
     animation: blinkDot 1.4s ease-in-out infinite;
   }
   .status-health.warning .health-title { font-size: 14px; font-weight: 600; color: var(--yellow); }
@@ -401,7 +395,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .status-health.warning .health-review { background: var(--yellow); border-color: var(--yellow); }
-  .status-health.warning .health-review:hover { background: #9c7209; }
+  .status-health.warning .health-review:hover { background: #ffcd73; }
 
   /* ── Footer / build stamp ─────────────────────────────────── */
   .app-footer {
@@ -439,30 +433,30 @@
     margin-left: 8px;
   }
   .mode-badge.mode-live {
-    background: rgba(61,107,61,0.22);
-    color: #B8DCB8;
-    border: 1px solid rgba(92,201,92,0.5);
+    background: rgba(63,224,208,0.22);
+    color: #9ff0e6;
+    border: 1px solid rgba(63,224,208,0.5);
   }
   .mode-badge.mode-awaiting {
-    background: rgba(184,134,11,0.20);
-    color: #E8C880;
-    border: 1px solid rgba(184,134,11,0.5);
+    background: rgba(242,184,75,0.20);
+    color: #f6d28b;
+    border: 1px solid rgba(242,184,75,0.5);
   }
   .mode-badge.mode-basic {
-    background: rgba(176,160,144,0.15);
+    background: rgba(160,173,184,0.15);
     color: var(--dim-light);
-    border: 1px solid rgba(176,160,144,0.3);
+    border: 1px solid rgba(160,173,184,0.3);
   }
 
   /* ── Alarm panel ──────────────────────────────────────────── */
   @keyframes alarmFlash {
-    0%, 100% { background: rgba(160,48,48,0.06); }
-    50%      { background: rgba(160,48,48,0.14); }
+    0%, 100% { background: rgba(255,123,123,0.06); }
+    50%      { background: rgba(255,123,123,0.14); }
   }
   @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
   @keyframes warnFlash {
-    0%, 100% { background: rgba(184,134,11,0.06); }
-    50%      { background: rgba(184,134,11,0.14); }
+    0%, 100% { background: rgba(242,184,75,0.06); }
+    50%      { background: rgba(242,184,75,0.14); }
   }
 
   .firing-banner {
@@ -477,14 +471,14 @@
     padding: 4px 0;
   }
   .firing-row + .firing-row {
-    border-top: 1px solid rgba(160,48,48,0.2);
+    border-top: 1px solid rgba(255,123,123,0.2);
     padding-top: 10px;
     margin-top: 6px;
   }
   .firing-dot {
     width: 10px; height: 10px; border-radius: 50%;
     background: var(--red);
-    box-shadow: 0 0 0 4px rgba(160,48,48,0.18);
+    box-shadow: 0 0 0 4px rgba(255,123,123,0.18);
     animation: blinkDot 0.9s ease-in-out infinite;
     flex-shrink: 0;
   }
@@ -494,7 +488,7 @@
   }
   /* Warning rows / warning-only banner: yellow instead of the red alarm tone. */
   .firing-banner.warning { border-color: var(--yellow); animation: warnFlash 1.6s ease-in-out infinite; }
-  .firing-row.warn .firing-dot { background: var(--yellow); box-shadow: 0 0 0 4px rgba(184,134,11,0.18); }
+  .firing-row.warn .firing-dot { background: var(--yellow); box-shadow: 0 0 0 4px rgba(242,184,75,0.18); }
   .firing-row.warn .firing-text { color: var(--yellow); }
   /* Acked alarm row: muted, still red, still listed (#441). */
   .firing-row.acked .firing-dot { animation: none; opacity: 0.55; }
@@ -563,8 +557,8 @@
     padding: 3px 9px;
     border-radius: 10px;
   }
-  .action-pill.on  { background: rgba(61,107,61,0.15); color: var(--green); border: 1px solid rgba(61,107,61,0.35); }
-  .action-pill.off { background: rgba(138,122,102,0.10); color: var(--dim); border: 1px solid rgba(138,122,102,0.25); }
+  .action-pill.on  { background: rgba(63,224,208,0.15); color: var(--green); border: 1px solid rgba(63,224,208,0.35); }
+  .action-pill.off { background: rgba(160,173,184,0.10); color: var(--dim); border: 1px solid rgba(160,173,184,0.25); }
 
   .action-meta {
     margin-top: 8px;
@@ -591,8 +585,8 @@
   }
   .action-btn:hover:not(:disabled) { border-color: var(--brand-light); }
   .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .action-btn.active-on  { background: var(--green); border-color: var(--green); color: #fff; }
-  .action-btn.active-off { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+  .action-btn.active-on  { background: var(--green); border-color: var(--green); color: var(--on-brand); }
+  .action-btn.active-off { background: #4a5b6a; border-color: #4a5b6a; color: var(--text); }
   .action-readonly {
     margin-top: 10px;
     font-family: var(--mono); font-size: 11px; color: var(--dim);
@@ -613,7 +607,7 @@
     border-radius: 4px;
     letter-spacing: 0.06em;
   }
-  .quick-actions .btn:hover:not(:disabled) { background: #fff; border-color: var(--brand-light); color: var(--brand); }
+  .quick-actions .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--brand-light); color: var(--brand); }
 
   /* ── Terminal ─────────────────────────────────────────────── */
   #terminal { flex: 1; min-height: 300px; }
@@ -661,17 +655,17 @@
     /* CRT inner glow */
     box-shadow:
       inset 0 0 30px rgba(0,0,0,0.4),
-      inset 0 0 0 1px rgba(61,107,61,0.15);
+      inset 0 0 0 1px rgba(63,224,208,0.15);
     scrollbar-width: thin;
-    scrollbar-color: rgba(61,107,61,0.4) transparent;
+    scrollbar-color: rgba(63,224,208,0.4) transparent;
   }
   #output::-webkit-scrollbar { width: 5px; }
   #output::-webkit-scrollbar-track { background: transparent; }
-  #output::-webkit-scrollbar-thumb { background: rgba(61,107,61,0.4); border-radius: 3px; }
+  #output::-webkit-scrollbar-thumb { background: rgba(63,224,208,0.4); border-radius: 3px; }
 
-  #output .cmd  { color: #7CC87C; font-weight: 500; }
-  #output .err  { color: #C87070; }
-  #output .info { color: #6A7A5A; font-style: italic; }
+  #output .cmd  { color: #6fe6da; font-weight: 500; }
+  #output .err  { color: #ff9a9a; }
+  #output .info { color: #8b9aa7; font-style: italic; }
 
   .input-row { display: flex; gap: 8px; }
 
@@ -679,7 +673,7 @@
     flex: 1;
     padding: 10px 14px;
     background: var(--terminal-bg);
-    border: 1px solid rgba(61,107,61,0.35);
+    border: 1px solid rgba(63,224,208,0.35);
     border-radius: 6px;
     color: var(--terminal-text);
     font-family: var(--mono);
@@ -688,8 +682,8 @@
     transition: border-color 0.15s;
     box-shadow: var(--shadow-inset);
   }
-  #cmdInput:focus { border-color: rgba(61,107,61,0.7); box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 0 0 2px rgba(61,107,61,0.12); }
-  #cmdInput::placeholder { color: rgba(140,130,100,0.4); }
+  #cmdInput:focus { border-color: rgba(63,224,208,0.7); box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 0 0 2px rgba(63,224,208,0.12); }
+  #cmdInput::placeholder { color: rgba(160,173,184,0.7); }
   #cmdInput:disabled { opacity: 0.35; }
 
   /* ── Config / Inputs Panel ────────────────────────────────── */
@@ -704,8 +698,8 @@
     padding: 2px 8px;
     border-radius: 3px;
   }
-  .badge-warning { background: rgba(184,134,11,0.12); color: #8a6000; border: 1px solid rgba(184,134,11,0.35); }
-  .badge-applied { background: rgba(61,107,61,0.10); color: var(--brand-light); border: 1px solid rgba(61,107,61,0.25); }
+  .badge-warning { background: rgba(242,184,75,0.12); color: var(--yellow); border: 1px solid rgba(242,184,75,0.35); }
+  .badge-applied { background: rgba(63,224,208,0.10); color: var(--brand-light); border: 1px solid rgba(63,224,208,0.25); }
 
   /* Table */
   #inputsTable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -728,7 +722,7 @@
     transition: background 0.12s;
   }
   #inputsTable tbody tr:last-child { border-bottom: none; }
-  #inputsTable tbody tr:hover { background: rgba(255,255,255,0.6); }
+  #inputsTable tbody tr:hover { background: rgba(255,255,255,0.05); }
 
   #inputsTable td {
     padding: 9px 10px;
@@ -741,7 +735,7 @@
     font-size: 11.5px;
     font-weight: 500;
     color: var(--brand);
-    background: rgba(27,48,27,0.04);
+    background: rgba(0,0,0,0.04);
   }
 
   /* OBD-II PID chip — small mono tag, ×N badge for multi-byte responses */
@@ -754,8 +748,8 @@
     font-weight: 500;
     letter-spacing: 0.02em;
     color: var(--brand-light);
-    background: rgba(61,107,61,0.10);
-    border: 1px solid rgba(61,107,61,0.22);
+    background: rgba(63,224,208,0.10);
+    border: 1px solid rgba(63,224,208,0.22);
     border-radius: 4px;
     padding: 2px 6px;
   }
@@ -796,7 +790,7 @@
   #inputEditor {
     margin: 0;
     padding: 16px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, var(--surface-raised) 100%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, var(--surface-raised) 100%);
     border-top: 1px solid var(--border-light);
     border-bottom: 1px solid var(--border-light);
   }
@@ -844,7 +838,7 @@
     padding: 7px 10px;
     border: 1px solid var(--border);
     border-radius: 5px;
-    background: #fff;
+    background: var(--surface-hover);
     color: var(--text);
     font-family: var(--mono);
     font-size: 12.5px;
@@ -856,7 +850,7 @@
   .editor-field input:focus,
   .editor-field select:focus {
     border-color: var(--brand-light);
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06), 0 0 0 2px rgba(61,107,61,0.12);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06), 0 0 0 2px rgba(63,224,208,0.12);
   }
   .editor-field input:disabled,
   .editor-field select:disabled { opacity: 0.5; background: var(--surface); }
@@ -919,13 +913,13 @@
   .table-scroll { overflow-x: auto; }
 
   /* ── Rules / Actions (control) panel ──────────────────────── */
-  .ctl-tabs { display: flex; background: #EAE0C8; border: 1px solid var(--border); border-radius: 6px; padding: 2px; }
+  .ctl-tabs { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px; }
   .ctl-tab {
     font-family: var(--sans); font-size: 11.5px; font-weight: 500;
     padding: 5px 14px; border-radius: 4px; border: none; cursor: pointer;
     background: transparent; color: var(--dim);
   }
-  .ctl-tab.active { font-weight: 600; background: var(--brand-light); color: #fff; }
+  .ctl-tab.active { font-weight: 600; background: var(--brand-light); color: var(--on-brand); }
 
   .ctl-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .ctl-table thead th {
@@ -935,7 +929,7 @@
   }
   .ctl-table tbody tr { border-bottom: 1px solid var(--border-light); }
   .ctl-table tbody tr:last-child { border-bottom: none; }
-  .ctl-table tbody tr:hover { background: rgba(255,255,255,0.6); }
+  .ctl-table tbody tr:hover { background: rgba(255,255,255,0.05); }
   .ctl-table td { padding: 9px 10px; color: var(--text); vertical-align: middle; }
   .ctl-table td.mono { font-family: var(--mono); }
   .ctl-table td.dim { font-family: var(--mono); font-size: 11px; color: var(--dim); }
@@ -944,24 +938,24 @@
   .fires-builtin { color: var(--dim); }
   .ctl-actions-cell { white-space: nowrap; text-align: right; }
   .ctl-actions-cell .btn { font-size: 10.5px; padding: 3px 9px; margin-left: 4px; }
-  .btn.ctl-on  { background: var(--green); border-color: var(--green); color: #fff; }
-  .btn.ctl-off { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+  .btn.ctl-on  { background: var(--green); border-color: var(--green); color: var(--on-brand); }
+  .btn.ctl-off { background: #4a5b6a; border-color: #4a5b6a; color: var(--text); }
 
   .sev-pill, .state-pill, .type-pill {
     display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 700;
     letter-spacing: 0.06em; padding: 3px 8px; border-radius: 10px; white-space: nowrap;
   }
-  .sev-pill.none    { background: rgba(138,122,102,0.12); color: var(--dim); border: 1px solid rgba(138,122,102,0.3); }
-  .sev-pill.info    { background: rgba(70,130,180,0.15); color: var(--blue); border: 1px solid rgba(70,130,180,0.35); }
-  .sev-pill.warning { background: rgba(184,134,11,0.15); color: var(--yellow); border: 1px solid rgba(184,134,11,0.35); }
-  .sev-pill.alarm   { background: rgba(160,48,48,0.15); color: var(--red); border: 1px solid rgba(160,48,48,0.35); }
-  .type-pill { font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 4px; background: rgba(30,53,30,0.08); color: var(--text-light); }
+  .sev-pill.none    { background: rgba(160,173,184,0.12); color: var(--dim); border: 1px solid rgba(160,173,184,0.3); }
+  .sev-pill.info    { background: rgba(111,178,240,0.15); color: var(--blue); border: 1px solid rgba(111,178,240,0.35); }
+  .sev-pill.warning { background: rgba(242,184,75,0.15); color: var(--yellow); border: 1px solid rgba(242,184,75,0.35); }
+  .sev-pill.alarm   { background: rgba(255,123,123,0.15); color: var(--red); border: 1px solid rgba(255,123,123,0.35); }
+  .type-pill { font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--text-light); }
   .state-pill { font-weight: 500; border-radius: 10px; }
-  .state-pill.on  { background: rgba(61,107,61,0.15); color: var(--green); border: 1px solid rgba(61,107,61,0.35); }
-  .state-pill.off { background: rgba(138,122,102,0.10); color: var(--dim); border: 1px solid rgba(138,122,102,0.25); }
-  .driven-rule { color: #8A6B0B; }
+  .state-pill.on  { background: rgba(63,224,208,0.15); color: var(--green); border: 1px solid rgba(63,224,208,0.35); }
+  .state-pill.off { background: rgba(160,173,184,0.10); color: var(--dim); border: 1px solid rgba(160,173,184,0.25); }
+  .driven-rule { color: var(--yellow); }
   .driven-manual { color: var(--dim-light); font-style: italic; }
-  .driven-override { color: #B3261E; font-weight: 700; }
+  .driven-override { color: var(--red); font-weight: 700; }
 
   .ctl-legend {
     display: flex; gap: 14px; flex-wrap: wrap; padding: 10px 12px;
@@ -972,7 +966,7 @@
 
   #ctlForm .ctl-form {
     padding: 14px 16px; border-bottom: 1px solid var(--border-light);
-    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, var(--surface-raised) 100%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, var(--surface-raised) 100%);
   }
   .ctl-form .field-hint { font-size: 10.5px; color: var(--dim-light); margin-top: 4px; }
   .ctl-subhead {
@@ -980,7 +974,7 @@
     color: var(--dim); margin: 0 0 10px;
   }
   .ctl-trigger-toggle {
-    display: flex; background: #EAE0C8; border: 1px solid var(--border);
+    display: flex; background: var(--bg); border: 1px solid var(--border);
     border-radius: 6px; padding: 2px; margin-bottom: 12px; width: fit-content;
   }
   .ctl-rule-radio {
@@ -996,12 +990,12 @@
   .status-item span.can-bad  { color: var(--red); }
   .can-notice {
     margin-top: 10px; padding: 9px 12px; border-radius: 6px; font-size: 12px; line-height: 1.45;
-    background: rgba(184,134,11,0.10); border: 1px solid rgba(184,134,11,0.3); color: #6b4d00;
+    background: rgba(242,184,75,0.10); border: 1px solid rgba(242,184,75,0.3); color: #f6d28b;
   }
   .can-notice b { font-weight: 600; }
   #canForm {
     padding: 14px 16px; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);
-    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, var(--surface-raised) 100%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, var(--surface-raised) 100%);
   }
   .can-scan-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
   .can-progress { flex: 1 1 160px; height: 6px; border-radius: 3px; background: var(--border-light); overflow: hidden; }
@@ -1011,7 +1005,7 @@
   .can-scan-msg { font-size: 12px; color: var(--dim); }
   .can-ecu-chip {
     display: inline-block; font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 10px;
-    background: rgba(58,107,138,0.12); color: var(--blue); border: 1px solid rgba(58,107,138,0.3); white-space: nowrap;
+    background: rgba(111,178,240,0.12); color: var(--blue); border: 1px solid rgba(111,178,240,0.3); white-space: nowrap;
   }
   .can-have { font-size: 10.5px; color: var(--green); font-weight: 600; white-space: nowrap; }
   .can-age-ok { color: var(--green); }
@@ -1021,6 +1015,9 @@
   @media (prefers-reduced-motion: reduce) {
     .can-progress.indeterminate > div { animation: none; width: 100%; opacity: 0.5; }
   }
+
+  .app-credit { margin-bottom: 8px; font-size: 12px; color: var(--dim); }
+  .app-credit a { color: #6fe6da; }
 
   /* ── Responsive ───────────────────────────────────────────── */
   @media (max-width: 600px) {
@@ -1036,9 +1033,11 @@
 
 <header>
   <div class="header-left">
-    <img src="logo.png" alt="preOBD" class="header-logo">
+    <a class="header-home" href="../" title="OMOBD website">
+      <img src="logo.svg" alt="OMOBD" class="header-logo">
+      <h1>OMOBD</h1>
+    </a>
     <div class="header-divider"></div>
-    <h1><span class="wordmark-pre">pre</span><span class="wordmark-obd">OBD</span></h1>
     <div class="connection-badge">
       <span class="status-dot" id="statusDot"></span>
       <span class="status-text" id="statusText">Disconnected</span>
@@ -1175,7 +1174,7 @@
       </div>
     </div>
     <div class="panel-body">
-      <div id="output"><span class="info">Connect to a preOBD device to begin.</span>
+      <div id="output"><span class="info">Connect to an OMOBD unit to begin. preOBD devices work too.</span>
 </div>
       <div class="quick-actions" id="quickActions">
         <button class="btn" data-cmd="VERSION" disabled>VERSION</button>
@@ -1194,6 +1193,7 @@
   </div>
 
   <footer class="app-footer">
+    <p class="app-credit">Based on <a href="https://github.com/preobd/preOBD">preOBD</a>, © 2020–2025 Eric Nichols. <a href="https://github.com/maxhayim/OMOBD/blob/main/LICENSE">MIT + NonCommercial License</a></p>
     <span id="webappBuild">build: --</span>
   </footer>
 
@@ -1401,8 +1401,8 @@ async function connect() {
         framedMode = false;
       }
 
-      appendInfo(framedMode ? 'Connected (preOBD, enhanced features available)'
-                            : 'Connected (preOBD, basic mode)');
+      appendInfo(framedMode ? 'Connected (OMOBD, enhanced features available)'
+                            : 'Connected (OMOBD, basic mode)');
     } catch (e) {
       // Fall back to NUS
       try {
@@ -3400,7 +3400,7 @@ function renderInputsPanel() {
         `<td>${badge}</td>` +
         `<td style="white-space:nowrap">` +
           `<button class="btn secondary row-btn" data-action="edit" data-pin="${escHtml(pinStr)}">Edit</button> ` +
-          `<button class="btn row-btn" style="color:var(--red);border-color:rgba(160,48,48,0.4)" data-action="remove" data-pin="${escHtml(pinStr)}">Remove</button>` +
+          `<button class="btn row-btn" style="color:var(--red);border-color:rgba(255,123,123,0.4)" data-action="remove" data-pin="${escHtml(pinStr)}">Remove</button>` +
         `</td>`;
       tbody.appendChild(tr);
     }
@@ -4017,7 +4017,7 @@ document.getElementById('btnExportJSON').addEventListener('click', async () => {
     const blob = new Blob([resp.trim()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'preobd-config-' + new Date().toISOString().slice(0,19).replace(/:/g,'-') + '.json';
+    a.download = 'omobd-config-' + new Date().toISOString().slice(0,19).replace(/:/g,'-') + '.json';
     a.click();
   } catch(e) {
     appendErr('Export failed: ' + e.message);
@@ -4034,7 +4034,7 @@ document.getElementById('importFile').addEventListener('change', async e => {
     const text = await file.text();
     let parsed;
     try { parsed = JSON.parse(text); } catch { appendErr('Invalid JSON file.'); return; }
-    if (!parsed.schemaVersion) { appendErr('Not a preOBD config file (missing schemaVersion).'); return; }
+    if (!parsed.schemaVersion) { appendErr('Not an OMOBD or preOBD config file (missing schemaVersion).'); return; }
     if (!confirm('Import will overwrite current device RAM config. Continue?')) return;
 
     await withConfigMode(async () => {
@@ -4354,7 +4354,7 @@ function renderCanStatus() {
 
   const notice = document.getElementById('canNotice');
   let msg = '';
-  if (inp.rebootPending) msg = '<b>Bus settings saved but not running yet.</b> Reboot preOBD to apply them (power-cycle it, or type <code>SYSTEM REBOOT</code> in CONFIG mode).';
+  if (inp.rebootPending) msg = '<b>Bus settings saved but not running yet.</b> Reboot OMOBD to apply them (power-cycle it, or type <code>SYSTEM REBOOT</code> in CONFIG mode).';
   else if (inOff) msg = 'CAN input is off. Open <b>Bus settings</b> to read sensors from the car’s CAN bus.';
   else if (!inp.running) msg = 'CAN input is configured but did not start. Check the wiring and <b>Bus settings</b>.';
   notice.innerHTML = msg;
@@ -4379,7 +4379,7 @@ function renderCanImports() {
       `<td><span class="can-ecu-chip">${escHtml(im.sourceCanId >= 0x7E8 && im.sourceCanId <= 0x7EF ? canEcuLabel(im.sourceCanId) : 'ID ' + canHex(im.sourceCanId, 3))}</span></td>` +
       `<td class="dim">${im.polled ? 'polled' : 'listened'}</td>` +
       `<td class="dim ${stale ? 'can-age-stale' : 'can-age-ok'}">${im.ageMs == null ? 'no data' : canAgeText(im.ageMs) + ' ago'}</td>` +
-      `<td class="ctl-actions-cell"><button class="btn row-btn" style="color:var(--red);border-color:rgba(160,48,48,0.4)" data-can-remove="${escHtml(im.pinLabel)}">Remove</button></td>` +
+      `<td class="ctl-actions-cell"><button class="btn row-btn" style="color:var(--red);border-color:rgba(255,123,123,0.4)" data-can-remove="${escHtml(im.pinLabel)}">Remove</button></td>` +
       '</tr>';
   }
   wrap.innerHTML = html + '</tbody></table>';
@@ -4407,8 +4407,8 @@ function canAddFormHtml() {
   const inOff = inp.mode === 'OFF' || inp.bus === 255;
   let h = '<div class="ctl-subhead">Add CAN sensor</div>';
   if (inOff || !inp.running || inp.rebootPending) {
-    return h + '<p class="editor-hint">CAN input has to be running before preOBD can find sensors on the bus. ' +
-      'Set it up in <b>Bus settings</b>, save, and reboot preOBD.</p>' +
+    return h + '<p class="editor-hint">CAN input has to be running before OMOBD can find sensors on the bus. ' +
+      'Set it up in <b>Bus settings</b>, save, and reboot OMOBD.</p>' +
       '<div class="editor-actions"><button class="btn primary" data-can="bus">Bus settings</button>' +
       '<button class="btn secondary" data-can="close">Close</button></div>';
   }
@@ -4425,7 +4425,7 @@ function canAddFormHtml() {
     h += '<p class="editor-hint">' + (canAsk
       ? '<b>Ask the ECU</b> lists every OBD-II PID your car’s ECUs support. Turn the ignition on first. ' +
         '<b>Listen</b> only shows what something else is already asking for, plus non-OBD broadcast frames.'
-      : 'Input is in <b>LISTEN</b> mode, so preOBD can only hear what another tool asks the ECU for. ' +
+      : 'Input is in <b>LISTEN</b> mode, so OMOBD can only hear what another tool asks the ECU for. ' +
         'To ask the ECU directly, switch the input to ENABLE in <b>Bus settings</b>.') + '</p>';
     return h;
   }
@@ -4463,7 +4463,7 @@ function canResultsTableHtml(sc) {
     const have = r.obd && canIsImported(r.canId, r.pid, v.dataOffset);
     const fitted = !r.obd || canSensorFitted(r, v);
     const importable = r.obd && !have && fitted;
-    let name = r.obd ? (info ? escHtml(v.name) : '<span class="driven-manual">Not in preOBD’s PID table (raw value)</span>')
+    let name = r.obd ? (info ? escHtml(v.name) : '<span class="driven-manual">Not in OMOBD’s PID table (raw value)</span>')
                      : '<span class="driven-manual">Custom frame: set up through JSON</span>';
     if (have) name += ' <span class="can-have">✓ imported</span>';
     else if (!fitted) name += ' <span class="driven-manual">not fitted on this ECU</span>';
@@ -4657,7 +4657,7 @@ async function canSaveBus() {
     ctlDirty = false;
     renderInputsPanel();
     renderControlPanel();
-    appendInfo('CAN bus settings saved. Reboot preOBD to apply them.');
+    appendInfo('CAN bus settings saved. Reboot OMOBD to apply them.');
     canUi.form = null;
   } catch (e) {
     appendErr('CAN bus settings failed: ' + canErrText(e.message));
