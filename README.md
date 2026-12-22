@@ -189,6 +189,7 @@ EDMS-II material (with Paul's permission).
 ## Related Projects
 
 - [preOBD](https://github.com/preobd/preOBD) — the upstream project
+- [Web Bluetooth app](https://maxhayim.github.io/OMOBD/) — the copy of preOBD's app in this repository's `webapp/`, for a browser with Web Bluetooth
 - [preOBD Web Bluetooth app](https://preobd.github.io/preOBD/) — works with OMOBD's BLE link too
 
 ## Projects We Support
