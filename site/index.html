@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OMOBD: engine monitoring for classic Mercedes-Benz diesels</title>
-<meta name="description" content="An ESP32 project that shows exhaust temperature, boost, oil pressure and more from an OM617 diesel on your phone. In development.">
+<title>OMOBD: engine monitoring for Mercedes-Benz OM diesels older than OBD</title>
+<meta name="description" content="A preOBD fork for Mercedes-Benz OM diesels from before OBD-I existed. Monitor the engine from your phone and add extra gauges. In development.">
 <meta property="og:title" content="OMOBD">
-<meta property="og:description" content="An ESP32 project that shows exhaust temperature, boost, oil pressure and more from an OM617 diesel on your phone. In development.">
+<meta property="og:description" content="A preOBD fork for Mercedes-Benz OM diesels from before OBD-I existed. Monitor the engine from your phone and add extra gauges. In development.">
 <meta property="og:url" content="https://maxhayim.github.io/OMOBD/">
 <meta property="og:image" content="https://maxhayim.github.io/OMOBD/img/og.png">
 <link rel="canonical" href="https://maxhayim.github.io/OMOBD/">
@@ -17,8 +17,8 @@
 <header><div class="wrap">
 <nav><img src="img/omobd-icon.svg" width="36" height="36" alt="">OMOBD<a href="https://github.com/maxhayim/OMOBD">GitHub</a></nav>
 <div class="hero">
-<h1>Modern gauges for an old diesel</h1>
-<p class="lead">OMOBD is an ESP32-S3 engine monitor for classic Mercedes-Benz OM diesels, starting with the OM617. It shows temperatures, pressures, boost and RPM in your phone's browser, over its own Wi-Fi.</p>
+<h1>Gauges for diesels older than OBD</h1>
+<p class="lead">OMOBD is a fork of <a href="https://github.com/preobd/preOBD">preOBD</a> for Mercedes-Benz OM diesel engines from before OBD-I existed, starting with the OM617. Monitor your engine from your phone, and add the gauges your dashboard never had.</p>
 <div class="go">
   <a class="btn" href="smart-gauges/designer/">Try the gauge designer</a>
   <a class="btn alt" href="app/">Open the Bluetooth app</a>
@@ -43,7 +43,7 @@
 <h2>What it's built to do</h2>
 <dl>
   <dt>Read the engine</dt><dd>Exhaust gas temperature, boost, vacuum, oil pressure and temperature, coolant, RPM and charging voltage.</dd>
-  <dt>Show it on your phone</dt><dd>The unit serves its own dashboard over Wi-Fi, with graphs, alarms and logging. No app and no internet connection.</dd>
+  <dt>Show it on your phone</dt><dd>An ESP32-S3 board in the car serves its own dashboard over Wi-Fi, with graphs, alarms and logging. No app and no internet connection.</dd>
   <dt>Warn you</dt><dd>You set every limit. None are supplied, because no figures have been validated yet.</dd>
   <dt>Speak OBD-II</dt><dd>Old diesels have no engine computer, so OMOBD creates the data itself for OBD-II readers and apps. There are no fault codes.</dd>
   <dt>Round dashboard gauges</dt><dd>Small touchscreens that show the same readings. A software prototype for now. <a href="https://github.com/maxhayim/OMOBD/blob/main/docs/hardware/SMART_GAUGES.md">Smart Gauges</a></dd>
