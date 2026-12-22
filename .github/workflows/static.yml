@@ -40,13 +40,26 @@ jobs:
           fetch-depth: 0
       - name: Stamp webapp build version
         run: python3 tools/inject_webapp_version.py
+      - name: Collect the site
+        # site/ is the website. The Bluetooth app goes under app/, and the gauge
+        # designer keeps its repository paths because it loads its files by them.
+        run: |
+          mkdir -p _site/img _site/assets _site/smart-gauges
+          cp -R site/. _site/
+          cp -R webapp _site/app
+          cp assets/omobd-icon.svg _site/img/
+          cp assets/omobd-icon.svg _site/assets/
+          previews=smart-gauges/artwork/generated/previews/by-theme
+          cp $previews/omobd_signature/rpm.svg $previews/mercedes_classic/combination.svg $previews/redline/boost.svg _site/img/
+          for part in design designer engine gauges hardware profiles simulation themes; do
+            cp -R "smart-gauges/$part" _site/smart-gauges/
+          done
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: './webapp/'
+          path: './_site/'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

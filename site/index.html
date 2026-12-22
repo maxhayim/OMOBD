@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMOBD: engine monitoring for classic Mercedes-Benz diesels</title>
+<meta name="description" content="An ESP32 project that shows exhaust temperature, boost, oil pressure and more from an OM617 diesel on your phone. In development.">
+<meta property="og:title" content="OMOBD">
+<meta property="og:description" content="An ESP32 project that shows exhaust temperature, boost, oil pressure and more from an OM617 diesel on your phone. In development.">
+<meta property="og:url" content="https://maxhayim.github.io/OMOBD/">
+<meta property="og:image" content="https://maxhayim.github.io/OMOBD/img/og.png">
+<link rel="canonical" href="https://maxhayim.github.io/OMOBD/">
+<link rel="icon" href="img/omobd-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><img src="img/omobd-icon.svg" width="36" height="36" alt="">OMOBD<a href="https://github.com/maxhayim/OMOBD">GitHub</a></nav>
+<div class="hero">
+<h1>Modern gauges for an old diesel</h1>
+<p class="lead">OMOBD is an ESP32-S3 engine monitor for classic Mercedes-Benz OM diesels, starting with the OM617. It shows temperatures, pressures, boost and RPM in your phone's browser, over its own Wi-Fi.</p>
+<div class="go">
+  <a class="btn" href="smart-gauges/designer/">Try the gauge designer</a>
+  <a class="btn alt" href="app/">Open the Bluetooth app</a>
+  <a class="btn alt" href="https://github.com/maxhayim/OMOBD">View on GitHub</a>
+</div>
+<figure class="dials"><div><img src="img/rpm.svg" width="466" height="466" alt="RPM gauge reading 2900"><img src="img/combination.svg" width="466" height="466" alt="Combined fuel, oil pressure and temperature gauge"><img src="img/boost.svg" width="466" height="466" alt="Boost gauge reading 0.62 bar"></div><figcaption>Gauge designs with simulated readings, not photos.</figcaption></figure>
+</div>
+</div></header>
+<main>
+<section><div class="wrap">
+<h2>Where it stands</h2>
+<p><strong>OMOBD is in development and hasn't run on real hardware or an engine yet.</strong> The firmware builds and its software tests pass. <a href="https://github.com/maxhayim/OMOBD/blob/main/docs/testing/HARDWARE_VALIDATION_STATUS.md">What has been checked</a></p><p>It only monitors. It never controls the engine, and you should keep your mechanical gauges as the main ones. <a href="https://github.com/maxhayim/OMOBD/blob/main/DISCLAIMER.md">Read the disclaimer</a> before you build one.</p>
+</div></section>
+<section><div class="wrap">
+<h2>Try it in your browser</h2>
+<dl>
+  <dt>Gauge designer</dt><dd>Try round gauges in seven styles, with simulated engine data. You don't need any hardware. <a href="smart-gauges/designer/">Open the designer</a></dd>
+  <dt>Bluetooth app</dt><dd>Set up a unit over Bluetooth, in a browser with Web Bluetooth such as Chrome. It does nothing without a unit to connect to. This is preOBD's app, so it carries the preOBD name. <a href="app/">Open the app</a></dd>
+</dl>
+</div></section>
+<section><div class="wrap">
+<h2>What it's built to do</h2>
+<dl>
+  <dt>Read the engine</dt><dd>Exhaust gas temperature, boost, vacuum, oil pressure and temperature, coolant, RPM and charging voltage.</dd>
+  <dt>Show it on your phone</dt><dd>The unit serves its own dashboard over Wi-Fi, with graphs, alarms and logging. No app and no internet connection.</dd>
+  <dt>Warn you</dt><dd>You set every limit. None are supplied, because no figures have been validated yet.</dd>
+  <dt>Speak OBD-II</dt><dd>Old diesels have no engine computer, so OMOBD creates the data itself for OBD-II readers and apps. There are no fault codes.</dd>
+  <dt>Round dashboard gauges</dt><dd>Small touchscreens that show the same readings. A software prototype for now. <a href="https://github.com/maxhayim/OMOBD/blob/main/docs/hardware/SMART_GAUGES.md">Smart Gauges</a></dd>
+</dl>
+</div></section>
+<section><div class="wrap">
+<h2>Engines</h2>
+<p>There are profiles for the OM617, with and without a turbo. OM615, OM616 and OM601 to OM606 are planned. <a href="https://github.com/maxhayim/OMOBD/blob/main/docs/om-engines/ENGINE_COMPATIBILITY.md">Engine list</a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Build one</h2>
+<p>You need an ESP32-S3 board, sensors with the right signal conditioning, a fused 12 V supply and PlatformIO.</p><ol>
+  <li>Read the <a href="https://github.com/maxhayim/OMOBD/blob/main/docs/hardware/HARDWARE_REQUIREMENTS.md">hardware requirements</a>.</li>
+  <li>Build and flash the firmware:<pre>pio run -e esp32s3_omobd -t upload</pre></li>
+  <li>Test it on the bench first, with the <a href="https://github.com/maxhayim/OMOBD/blob/main/docs/testing/BENCH_TESTING.md">bench guide</a>.</li>
+</ol>
+</div></section>
+</main>
+<footer><div class="wrap">Built on <a href="https://github.com/preobd/preOBD">preOBD</a> by Eric Nichols and contributors, and on the EDMS-II project by Paul (mach4 / Idahobenz). MIT + NonCommercial License. Not affiliated with Mercedes-Benz or Jeep. <a href="https://github.com/maxhayim/OMOBD">Source on GitHub</a> · <a href="https://github.com/maxhayim/OMOBD/issues">Report a problem</a></div></footer>
+
+</body>
+</html>

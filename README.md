@@ -33,6 +33,12 @@ instrumentation project by **Paul (PeachParts: mach4 / Idahobenz)**. See
 No screenshots yet: they will be added from a real OM617 installation, not
 mock-ups. The dashboard is `dashboard/index.html`.
 
+## Website
+
+[maxhayim.github.io/OMOBD](https://maxhayim.github.io/OMOBD/), with the
+[gauge designer](https://maxhayim.github.io/OMOBD/smart-gauges/designer/) and the
+[Bluetooth app](https://maxhayim.github.io/OMOBD/app/).
+
 ## Features
 
 **From preOBD (reused, unchanged):**
@@ -189,7 +195,7 @@ EDMS-II material (with Paul's permission).
 ## Related Projects
 
 - [preOBD](https://github.com/preobd/preOBD) — the upstream project
-- [Web Bluetooth app](https://maxhayim.github.io/OMOBD/) — the copy of preOBD's app in this repository's `webapp/`, for a browser with Web Bluetooth
+- [Web Bluetooth app](https://maxhayim.github.io/OMOBD/app/) — the copy of preOBD's app in this repository's `webapp/`, for a browser with Web Bluetooth
 - [preOBD Web Bluetooth app](https://preobd.github.io/preOBD/) — works with OMOBD's BLE link too
 
 ## Projects We Support
