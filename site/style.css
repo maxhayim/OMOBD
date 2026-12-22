@@ -34,5 +34,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
 @media(max-width:680px){dl{grid-template-columns:1fr}dd{border-top:0;padding-top:0}dt{padding-bottom:4px}.hero{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .dials div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.dials img{width:100%;border-radius:50%}
-@media(max-width:560px){.dials div{grid-template-columns:1fr 1fr;gap:14px}.dials img:last-child{display:none}}
+.dials img,.dial{width:100%;border-radius:50%;overflow:hidden;display:block}
+.dial svg{width:100%;height:auto;display:block}
+#motion{margin-inline-start:8px;padding:5px 12px;border:1px solid currentColor;border-radius:var(--r);background:none;color:var(--ink);font:600 .9rem/1.3 var(--font);cursor:pointer}
+@media(max-width:560px){.dials div{grid-template-columns:1fr 1fr;gap:14px}.dials div>:last-child{display:none}}

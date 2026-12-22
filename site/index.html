@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://maxhayim.github.io/OMOBD/img/og.png">
 <link rel="canonical" href="https://maxhayim.github.io/OMOBD/">
 <link rel="icon" href="img/omobd-icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><div class="wrap">
@@ -24,7 +24,7 @@
   <a class="btn alt" href="app/">Open the Bluetooth app</a>
   <a class="btn alt" href="https://github.com/maxhayim/OMOBD">View on GitHub</a>
 </div>
-<figure class="dials"><div><img src="img/rpm.svg" width="466" height="466" alt="RPM gauge reading 2900"><img src="img/combination.svg" width="466" height="466" alt="Combined fuel, oil pressure and temperature gauge"><img src="img/boost.svg" width="466" height="466" alt="Boost gauge reading 0.62 bar"></div><figcaption>Gauge designs with simulated readings, not photos.</figcaption></figure>
+<figure class="dials"><div><img src="img/rpm.svg" width="466" height="466" alt="RPM gauge, with a simulated reading" data-gauge="rpm" data-theme="omobd_signature"><img src="img/combination.svg" width="466" height="466" alt="Combined fuel, oil pressure and temperature gauge, with a simulated reading" data-gauge="combination" data-theme="mercedes_classic"><img src="img/boost.svg" width="466" height="466" alt="Boost gauge, with a simulated reading" data-gauge="boost" data-theme="redline"></div><figcaption>OMOBD's own gauge designs, showing a simulated drive. <button id="motion" type="button" hidden>Pause gauges</button></figcaption></figure>
 </div>
 </div></header>
 <main>
@@ -63,6 +63,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">Built on <a href="https://github.com/preobd/preOBD">preOBD</a> by Eric Nichols and contributors, and on the EDMS-II project by Paul (mach4 / Idahobenz). MIT + NonCommercial License. Not affiliated with Mercedes-Benz, Jeep or any other maker whose vehicles have been swapped to an OM engine. <a href="https://github.com/maxhayim/OMOBD">Source on GitHub</a> · <a href="https://github.com/maxhayim/OMOBD/issues">Report a problem</a></div></footer>
+<script type="module" src="gauges.js"></script>
 
 </body>
 </html>
