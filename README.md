@@ -217,4 +217,5 @@ accessibility, and innovation.
   engine instrumentation concept, experimentation and documentation, and
   for permission to build on it. [History](docs/history/EDMS-II.md).
 - Mercedes-Benz is a trademark of Mercedes-Benz Group AG. Jeep is a trademark
-  of FCA US LLC. OMOBD is not affiliated with or endorsed by either.
+  of FCA US LLC. OMOBD is not affiliated with or endorsed by either, or by any
+  other maker whose vehicles have been swapped to an OM engine.
